@@ -1,0 +1,44 @@
+---
+// Layout for the two post-booking survey pages.
+import { SITE } from '../site';
+
+interface Props {
+  heading: string;
+  intro: string[];
+  formHeading: string;
+  surveyId: string;
+}
+const { heading, intro, formHeading, surveyId } = Astro.props;
+---
+<section class="section">
+  <div class="container narrow center">
+    <p><span class="badge">✓ CONSULTATION CONFIRMED</span></p>
+    <h1 style="font-size:clamp(2rem,4vw,3rem)">{heading}</h1>
+    {intro.map((p) => <p class="lead">{p}</p>)}
+  </div>
+</section>
+
+<section class="section section-alt" style="padding-top:3rem">
+  <div class="container">
+    <img src="/images/assessment.webp" alt="" width="2003" height="785" loading="lazy" style="border-radius:12px;margin-bottom:2.5rem" />
+    <div class="narrow center">
+      <h2>{formHeading}</h2>
+      <p>Please answer a few quick questions about your business.</p>
+      <p><em>All information is confidential and will only be used to prepare for your consultation.</em></p>
+    </div>
+    <div class="embed narrow" style="margin-top:1.5rem">
+      <iframe src={`https://api.leadconnectorhq.com/widget/survey/${surveyId}`} style="border:none;width:100%;" scrolling="no" id={surveyId} title="survey"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <h2>Contact us</h2>
+    <div class="support-box">
+      <h3>Support</h3>
+      <p>Questions before your consultation?</p>
+      <p>📞 <a href={SITE.phoneHref}>{SITE.phone}</a><br />✉ <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    </div>
+  </div>
+</section>

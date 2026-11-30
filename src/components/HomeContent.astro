@@ -1,0 +1,173 @@
+---
+// Content shared by "/" and "/coaching" (the two pages are identical on the live site).
+// The dark proof band is not rendered. The old "Former Customer" quotes are
+// not real, and no approved quote has replaced them.
+import { BOOKING } from '../site';
+import StartHere from './StartHere.astro';
+
+const challenges = [
+  {
+    title: 'Your Technology Isn’t Working Together—or Working Hard Enough',
+    text: 'You’ve invested in platforms like ServiceTitan, Housecall Pro, Jobber, ServiceM8, or QuickBooks—but disconnected systems, duplicate data entry, and manual workarounds keep you from getting their full value.',
+  },
+  {
+    title: 'Manual Processes Are Slowing Your Growth',
+    text: 'Commission calculations, payroll preparation, reporting, customer follow-up, and administrative tasks consume hours that should be spent growing and improving your business.',
+  },
+  {
+    title: 'You Don’t Have Clear Visibility Into Your Business',
+    text: 'You have plenty of reports—but it’s still difficult to quickly see which departments, technicians, marketing sources, and services are actually generating profit.',
+  },
+  {
+    title: 'You Know AI Can Help, but You Don’t Know Where to Start',
+    text: 'With hundreds of AI tools making big promises, it’s hard to know what will actually work. We identify practical applications that save time, reduce costs, and create measurable value.',
+  },
+  {
+    title: 'Your Business Depends Too Much on You',
+    text: 'Too many decisions, approvals, and processes require your involvement—making it difficult to delegate confidently, develop your team, and scale the business.',
+  },
+  {
+    title: 'You’re Growing a Business—but Are You Building a Valuable Company?',
+    text: 'Revenue alone doesn’t create enterprise value. We help you strengthen your systems, leadership, profitability, and exit strategy so you’re prepared when it’s time to move on to your next challenge.',
+  },
+];
+
+const approach = [
+  { title: 'Identify the Bottlenecks', text: 'We evaluate your operations, software, reporting, and workflows to uncover what is costing you time and profit.' },
+  { title: 'Prioritize the Opportunities', text: 'We separate urgent problems from background noise and identify the improvements that will create the greatest impact.' },
+  { title: 'Build a Practical Roadmap', text: 'You receive a clear, prioritized action plan with defined goals, responsibilities, and next steps for your team.' },
+  { title: 'Implement the Solutions', text: 'We help configure technology, automate processes, improve reporting, and connect the tools you already use.' },
+  { title: 'Measure and Improve', text: 'We track results, refine the systems, and help you build a more profitable, scalable, and valuable company.' },
+];
+
+const steps = [
+  { title: 'Discovery Call', text: 'We learn about your business, current challenges, technology, and goals to determine where we can create the most value.' },
+  { title: 'Business Assessment', text: 'We evaluate your systems, processes, reporting, and team workflows to identify bottlenecks, blind spots, and opportunities.' },
+  { title: 'Recommended Action Plan', text: 'We prioritize the best opportunities and outline practical next steps based on your needs, budget, and goals.' },
+  { title: 'Implementation & Support', text: 'Depending on your needs, we can implement the solutions, train your team, provide ongoing coaching, or connect you with the right technology partners.' },
+];
+
+const logos = [
+  { src: '/images/logo-quickbooks.webp', alt: 'QuickBooks' },
+  { src: '/images/logo-servicem8.webp', alt: 'ServiceM8' },
+  { src: '/images/logo-servicetitan.webp', alt: 'ServiceTitan' },
+  { src: '/images/logo-integration-5.webp', alt: 'Wink Toolbox' },
+  { src: '/images/logo-housecall.webp', alt: 'Housecall Pro' },
+];
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1>Helping Blue-Collar Businesses Grow Faster With Technology + Coaching</h1>
+      <p>We help electrical, HVAC, plumbing, and home service companies eliminate operational bottlenecks, optimize their software, and implement practical AI and automation that saves time and increases profitability.</p>
+      <a class="btn btn-light" href="#book">Let’s See If We’re a Fit</a>
+    </div>
+    <img class="hero-photo" src="/images/hero-home.webp" alt="" width="1536" height="1024" fetchpriority="high" />
+  </div>
+</section>
+
+<section class="section">
+  <div class="container empathy">
+    <div class="section-intro">
+      <h2>Are These Challenges Holding Your Business Back?</h2>
+      <p class="lead"><em>You don’t need another piece of software—you need a clear plan for using your technology, processes, data, and AI to build a more efficient and profitable business.</em></p>
+    </div>
+    <ol class="you-list">
+      {challenges.map((c, i) => (
+        <li>
+          <span class="you-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-intro">
+      <p class="eyebrow">Our approach</p>
+      <h2>From identifying the biggest opportunities to building long-term enterprise value.</h2>
+      <p class="lead">We help turn ideas into measurable results.</p>
+    </div>
+    <div class="tiles">
+      {approach.map((a, i) => (
+        <article class="tile">
+          <span class="tile-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{a.title}</h3>
+          <p>{a.text}</p>
+        </article>
+      ))}
+    </div>
+    <p class="more-link"><a href="/our-approach">Seven Phases. A Stronger Business.</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-intro">
+      <p class="eyebrow">How we help you move forward</p>
+      <h2>Four steps. No mystery.</h2>
+    </div>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li>
+          <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container center">
+    <h2 style="font-size:clamp(1.35rem,2vw,1.7rem)">We provide the coaching, systems, and connections to help you run smarter and grow faster</h2>
+    <div class="logos">
+      {logos.map((l) => <img src={l.src} alt={l.alt} loading="lazy" />)}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container split">
+    <img src="/images/founder-story.webp" alt="Dan James, founder of Trade Technology Experts" width="851" height="681" loading="lazy" />
+    <div>
+      <h2>Built From Real Experience in the Trade</h2>
+      <div class="stats">
+        <div class="stat">17 Years Building in the Trade</div>
+        <div class="stat">Electrical, HVAC &amp; Plumbing</div>
+        <div class="stat">Serving Customers Across Six Counties</div>
+        <div class="stat">Seven-Time Best of State Winner</div>
+      </div>
+      <p>Trade Technology Experts was founded by Dan James, a master electrician and the founder of Black Diamond Experts. Dan started Black Diamond in 2009 as an electrical company and helped build it into one of Utah’s most recognized home-service businesses—expanding into HVAC and plumbing, serving customers across the state, earning multiple Best of State awards, and completing a successful exit in 2023.</p>
+      <p>That growth came with real-world challenges: disconnected systems, inconsistent processes, complicated payroll and commissions, limited reporting, and a business that depended too heavily on its owner and key employees.</p>
+      <p>Dan founded Trade Technology Experts to help other trade business owners solve those problems faster. We combine practical operating experience, technology, automation, and hands-on coaching to help companies become more efficient, profitable, scalable, and valuable.</p>
+      <a class="btn btn-light" href="#book">Let’s See If We’re a Fit</a>
+    </div>
+  </div>
+</section>
+
+<StartHere />
+
+<section class="closing" id="book">
+  <div class="container book-grid">
+    <div>
+      <h2>Schedule Your Free Discovery Call</h2>
+      <ul class="checklist">
+        <li>Discuss your biggest bottlenecks and goals</li>
+        <li>Identify practical opportunities for improvement</li>
+        <li>Determine whether Trade Technology Experts is the right fit</li>
+      </ul>
+      <p>Schedule a free discovery call to discuss your challenges, current technology, and business goals. We’ll help you identify where better systems, automation, or expert guidance could make the greatest impact.</p>
+      <p>Choose a convenient time, answer a few questions about your business, and we’ll come prepared for a productive conversation.</p>
+    </div>
+    <div class="embed">
+      <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_1784657388525" title="Book a free discovery call"></iframe>
+    </div>
+  </div>
+</section>

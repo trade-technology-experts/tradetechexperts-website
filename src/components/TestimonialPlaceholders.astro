@@ -1,0 +1,26 @@
+---
+/*
+  The three "Former Customer" quotes on the old site were not real.
+  Their wording was deleted and is not stored here.
+  This placeholder is not rendered. Use it only after a real client quote
+  is supplied with a name, company, and permission. Do not invent quotes.
+*/
+interface Props { heading: string }
+const { heading } = Astro.props;
+---
+<section class="section section-alt">
+  <div class="container">
+    <p class="eyebrow center">{heading}</p>
+    <div class="grid grid-3">
+      {[1, 2, 3].map(() => (
+        <figure class="card placeholder">
+          <blockquote>
+            <p><strong>[CLIENT QUOTE NEEDED]</strong></p>
+            <p>Real, approved quote from a client goes here.</p>
+          </blockquote>
+          <figcaption>— [CLIENT NAME / TITLE / COMPANY NEEDED, with permission]</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

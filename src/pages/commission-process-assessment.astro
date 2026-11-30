@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import AssessmentPage from '../components/AssessmentPage.astro';
+---
+<Base
+  title="Commission Process Assessment | Trade Technology Experts"
+  description="A short 2–3 minute assessment to help us prepare for your complimentary Commission Automation Assessment with Trade Technology Experts."
+  embedScripts={['https://link.msgsndr.com/js/form_embed.js']}
+>
+  <AssessmentPage
+    heading="Help Us Prepare for Your Commission Automation Assessment"
+    intro={[
+      'Thank you for scheduling your complimentary Commission Automation Assessment with Trade Technology Experts.',
+      'This short assessment takes approximately 2–3 minutes and helps us understand your current commission, payroll, and administrative processes before we meet.',
+      'The more we know beforehand, the more personalized and valuable your consultation will be.',
+    ]}
+    formHeading="Commission Process Assessment"
+    surveyId="Pw4IPg1Vv1QzsS6Evlfj"
+  />
+</Base>
