@@ -52,4 +52,15 @@ This site rebuilds the 8 pages that were live on tradetechexperts.com (Squarespa
 - [ ] **Logo:** the only logo available is a picture with a black background (cropped for the header). Please export a transparent PNG or SVG logo and a square icon for the favicon.
 - [ ] **Wink Toolbox logo** appears in the "tools we integrate with" row. Confirm it should stay.
 - [ ] **Popup on survey pages:** the popup shows on every page, including the post-booking survey pages, as on the live site. Turn it off there?
-- [ ] **`/coaching`:** unique copy or a redirect to `/`?
+- [ ] **`/coaching`:** unique copy or a redirect to `/`? It currently shows the same homepage as `/`.
+
+## Dec 4: commission focus (basic layout)
+
+Dan is focusing on one product, named **CAE Commission Automation**. The site does not say what the letters stand for.
+
+- `/` is a basic ShareWillow-style landing page for that product. Colors stay the current brand (`#03090f`, `#8db6dd`, logo blue and green). ShareWillow’s layout does not depend on its own palette.
+- `/products` is its own page, not a redirect. `/commission-automation` is already a live URL with the assessment flow, so it stays. `/products` is the short product page and links to that flow.
+- `/use-cases` lists one use case. `/use-cases/automate-technician-commissions-payroll` is that story.
+- Screenshot and result slots are labeled placeholders. Do not drop in images that show customer or company names until those names are blurred.
+- Open placeholders: `[PRODUCT DETAILS NEEDED]`, `[SCREENSHOT NEEDED]`, `[RESULTS NEEDED]`, `[TIMELINE NEEDED]`, `[PRICING APPROACH NEEDED]`.
+- The “up to 80%” payroll line stays. It is confirmed.

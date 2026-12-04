@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import { BOOKING } from '../../site';
+
+const outcomes = [
+  'Techs trust their paychecks.',
+  'The office spends payroll week on customers and collecting money.',
+  'The pay rules are written down.',
+  'Payroll doesn’t stall when someone is out.',
+  'The owner stops answering “is my check right?”',
+  'You can see commission cost by tech.',
+];
+
+const tiles = [
+  { title: 'Pay plan', text: 'The commission rules, written down.' },
+  { title: 'Clean job data', text: 'Jobs from the software you already pay for.' },
+  { title: 'Automated calculation', text: 'The spreadsheet math runs from that job data.' },
+  { title: 'Exception review', text: 'A person still checks the exceptions before payroll.' },
+  { title: 'Payroll handoff', text: 'Reviewed amounts, ready to hand to payroll.' },
+];
+
+const steps = [
+  { title: 'Talk it through', text: 'We learn the plan you already run and where the week gets stuck.' },
+  { title: 'Map and build', text: 'We connect your field service software and build the calculation around that plan.' },
+  { title: 'Review, pay and improve', text: 'Your office reviews the exceptions, then payroll gets the amounts.' },
+];
+
+const faqs = [
+  {
+    q: 'Can commissions be automated in ServiceTitan or Housecall Pro?',
+    a: 'Yes. CAE Commission Automation connects to the field service software you already use, including ServiceTitan and Housecall Pro.',
+  },
+  {
+    q: 'Do we change our commission plan?',
+    a: 'No. We automate the commission plan you already use.',
+  },
+  {
+    q: 'How long does it take?',
+    a: '[TIMELINE NEEDED]',
+  },
+  {
+    q: 'Does this replace the office manager?',
+    a: 'No. Someone still reviews the exceptions. The week no longer depends on one spreadsheet and one person’s memory.',
+  },
+  {
+    q: 'What does it cost?',
+    a: '[PRICING APPROACH NEEDED]',
+  },
+];
+---
+<Base
+  title="Automate Technician Commissions and Payroll | Trade Technology Experts"
+  description="CAE Commission Automation in action: technician commissions and payroll prep for HVAC, plumbing and electrical companies, using the software you already pay for."
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">CAE Commission Automation</p>
+        <h1>Payroll week shouldn’t depend on one person and a spreadsheet.</h1>
+        <p>Trade Technology Experts automates technician commissions and payroll prep for HVAC, plumbing and electrical companies, using the software you already pay for.</p>
+        <a class="btn btn-light" href="#book">Book a Free Discovery Call</a>
+      </div>
+      <div class="shot tall" role="img" aria-label="Screenshot needed: payroll automation">
+        [SCREENSHOT NEEDED]
+        <span>CAE Commission Automation in action</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>The process was never built to keep up.</h2>
+      <p>Someone exports the jobs, pastes them into a spreadsheet, matches spiffs, splits, memberships and callbacks, and works out each tech’s pay by hand. The rules live in one person’s head. That is not the office manager’s fault. The process was never built to keep up as you add techs.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <h2>What changes</h2>
+      <ul class="checklist">
+        {outcomes.map((line) => <li>{line}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-intro">
+        <h2>Five parts of the payroll week.</h2>
+        <p class="lead">We build on ServiceTitan, Housecall Pro, Jobber, ServiceM8 or QuickBooks.</p>
+      </div>
+      <div class="tiles">
+        {tiles.map((tile, i) => (
+          <article class="tile">
+            <span class="tile-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{tile.title}</h3>
+            <p>{tile.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-intro">
+        <h2>Three steps. No mystery.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li>
+            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Results</h2>
+      <div class="shot" role="img" aria-label="Results needed">
+        [RESULTS NEEDED]
+        <span>No client results, quotes, or company names yet.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container narrow faq">
+      <h2>Questions owners ask</h2>
+      {faqs.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing" id="book">
+    <div class="container book-grid">
+      <div>
+        <h2>Payroll week won’t change until the process does.</h2>
+        <p>Book a free discovery call and we’ll talk through your commission plan.</p>
+      </div>
+      <div class="embed">
+        <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_use_case" title="Book a free discovery call"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

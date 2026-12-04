@@ -17,8 +17,9 @@ const path = canonicalPath ?? (Astro.url.pathname.replace(/\.html$/, '').replace
 const currentPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
 const nav = [
   { href: '/', label: 'Home' },
+  { href: '/products', label: 'Products' },
+  { href: '/use-cases', label: 'Use Cases' },
   { href: '/our-approach', label: 'Our Approach' },
-  { href: '/commission-automation', label: 'Commission Automation' },
   { href: '/90-day', label: '90-Day Planning' },
   { href: '/growth-calculator', label: 'Growth Calculator' },
 ];
@@ -116,7 +117,12 @@ const schema = {
         </a>
         <nav aria-label="Main">
           {nav.map((item) => (
-            <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>
+            <a
+              href={item.href}
+              aria-current={item.href === '/'
+                ? (currentPath === '/' ? 'page' : undefined)
+                : (currentPath === item.href || currentPath.startsWith(`${item.href}/`) ? 'page' : undefined)}
+            >{item.label}</a>
           ))}
         </nav>
         <a class="btn btn-light header-cta" href={BOOKING.discovery}>Book a Discovery Call</a>

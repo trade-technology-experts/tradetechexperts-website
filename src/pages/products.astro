@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { BOOKING } from '../site';
+
+// One product, by Dan's decision. /commission-automation stays as its own URL
+// because that page and its assessment links are already live.
+const points = [
+  { title: 'Save time', text: 'Reduce payroll processing time by up to 80%.' },
+  { title: 'Improve accuracy', text: 'Eliminate manual errors and ensure every dollar is right.' },
+  { title: 'Boost trust', text: 'Increase transparency and employee satisfaction.' },
+  { title: 'Increase profitability', text: 'Better data. Better decisions. Stronger bottom line.' },
+];
+
+const how = [
+  { title: 'Direct API integration', text: 'We connect directly to your field service software via API for real-time, accurate data.' },
+  { title: 'Live data dashboard', text: 'We pull live data and present it in your custom dashboard for review and adjustments.' },
+  { title: 'Admin review', text: 'Admins calculate and verify commission amounts with built-in checks for accuracy.' },
+  { title: 'Employee transparency', text: 'Share commission details with employees for visibility before final approval.' },
+  { title: 'Automated statements', text: 'Once finalized, we send commission statements with weekly, monthly, and yearly historical data.' },
+];
+---
+<Base
+  title="CAE Commission Automation | Trade Technology Experts"
+  description="CAE Commission Automation connects to the field service software you already use so technician commissions and payroll prep take less manual work."
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Product</p>
+        <h1>CAE Commission Automation</h1>
+        <p>We build custom commission and payroll automation systems that connect directly with your field service software—reducing manual work, improving accuracy, and giving your team complete transparency.</p>
+        <a class="btn btn-light" href="#book">Schedule a Free Commission Assessment</a>
+      </div>
+      <div class="shot tall" role="img" aria-label="Screenshot needed: CAE Commission Automation">
+        [SCREENSHOT NEEDED]
+        <span>Product screen</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="needed">[PRODUCT DETAILS NEEDED] Dan’s notes for CAE Commission Automation are not in yet. The name is used as given. What the letters stand for is not stated on this site.</p>
+      <div class="tiles" style="margin-top:1.5rem">
+        {points.map((point) => (
+          <article class="tile">
+            <h3>{point.title}</h3>
+            <p>{point.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-intro">
+        <h2>How it works</h2>
+      </div>
+      <ol class="steps">
+        {how.map((step, i) => (
+          <li>
+            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2>Integrates with the tools you already use.</h2>
+      <div class="logos">
+        <img src="/images/logo-servicetitan.webp" alt="ServiceTitan" />
+        <img src="/images/logo-housecall.webp" alt="Housecall Pro" />
+        <img src="/images/logo-servicem8.webp" alt="ServiceM8" />
+        <img src="/images/logo-quickbooks.webp" alt="QuickBooks" />
+        <img src="/images/logo-integration-5.webp" alt="Wink Toolbox" />
+      </div>
+      <p><a href="/commission-automation">The existing commission automation page</a> · <a href="/use-cases/automate-technician-commissions-payroll">The use case</a></p>
+      <p><a class="btn" href="/commission-process-assessment">Start Your Commission Assessment</a></p>
+    </div>
+  </section>
+
+  <section class="closing" id="book">
+    <div class="container">
+      <div class="narrow" style="margin-bottom:2rem">
+        <h2>Ready to simplify your commission process?</h2>
+        <p>Schedule a free consultation to see how a custom commission automation system can work for your team.</p>
+      </div>
+      <div class="embed narrow">
+        <iframe src={BOOKING.commission} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="g0yaw0yEtgk2G44eNHY9_1784751949439" title="Schedule a free commission assessment"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

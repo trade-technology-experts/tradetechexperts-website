@@ -338,3 +338,41 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .btn { transition: none; }
 }
+
+/* Basic product layout: labeled slots for screenshots that are not ready yet. */
+.shot {
+  background: #e7edf3;
+  border: 1px dashed #8b98a6;
+  border-radius: var(--radius);
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  color: #3d4650;
+  font-family: var(--heading);
+  font-weight: 600;
+}
+.shot span { font-family: var(--body); font-weight: 500; font-size: 0.95rem; color: var(--muted); }
+.shot.tall { min-height: 420px; }
+.feature-list { display: grid; gap: 2.5rem; }
+.feature-list article {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem 2rem;
+  align-items: center;
+}
+.faq details { border-top: 1px solid var(--line); padding: 1rem 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-family: var(--heading); font-size: 1.15rem; }
+.faq p { margin: 0.75rem 0 0; color: var(--muted); }
+.needed {
+  background: #fff8ee;
+  border: 1px dashed #c4a574;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  color: #6a4b16;
+  font-weight: 600;
+}
