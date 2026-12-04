@@ -488,3 +488,73 @@ p { margin: 0 0 1em; }
   .home-shot { margin-top: 40px; border-radius: 18px; padding: 6px; }
   .home-shot img { border-radius: 12px; }
 }
+
+.paydays {
+  background: #fff;
+  color: #14243d;
+  padding: 110px 70px 120px;
+  text-align: center;
+}
+.paydays-eyebrow {
+  margin: 0;
+  font-family: "DM Sans", var(--body);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #2f65e3;
+}
+.paydays h2 {
+  font-family: "DM Sans", var(--body);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4.7vw, 68px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #14243d;
+  margin: 28px 0 0;
+}
+.paydays-sub {
+  margin: 28px auto 0;
+  max-width: 980px;
+  font-family: "DM Sans", var(--body);
+  font-size: clamp(1.05rem, 1.8vw, 26px);
+  line-height: 1.45;
+  color: #677489;
+  font-weight: 400;
+}
+.paydays-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin: 72px auto 0;
+  max-width: 1280px;
+  text-align: left;
+}
+.paydays-cards img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 483 / 442;
+  object-fit: contain;
+  display: block;
+  border-radius: 28px;
+}
+.paydays-cards h3 {
+  font-family: "DM Sans", var(--body);
+  font-size: clamp(1.45rem, 2.5vw, 36px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: #14243d;
+  margin: 32px 0 0;
+  letter-spacing: -0.02em;
+}
+.paydays-cards p {
+  margin: 18px 0 0;
+  font-family: "DM Sans", var(--body);
+  font-size: clamp(1rem, 1.5vw, 22px);
+  line-height: 1.45;
+  color: #677489;
+}
+@media (max-width: 800px) {
+  .paydays { padding: 64px 20px 72px; }
+  .paydays-cards { grid-template-columns: 1fr; gap: 2.5rem; margin-top: 2.5rem; }
+}
