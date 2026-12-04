@@ -1,6 +1,12 @@
 ---
-// Homepage focused on CAE Commission Automation. /coaching still reuses this file.
+// Homepage focused on CAE Commission Automation. /coaching still reuses this file
+// without the approved hero, so that page keeps the previous header and hero.
 import { BOOKING } from '../site';
+
+interface Props {
+  approvedHero?: boolean;
+}
+const { approvedHero = false } = Astro.props;
 
 const features = [
   {
@@ -23,20 +29,49 @@ const steps = [
   { title: 'Review, pay and improve', text: 'Your office reviews the exceptions, then the amounts are ready for payroll.' },
 ];
 ---
-<section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">CAE Commission Automation</p>
-      <h1>Payroll week shouldn’t depend on one person and a spreadsheet.</h1>
-      <p>Trade Technology Experts automates technician commissions and payroll prep for HVAC, plumbing and electrical companies, using the software you already pay for.</p>
-      <a class="btn btn-light" href="#book">Book a Free Discovery Call</a>
+{approvedHero ? (
+  <div class="home-top">
+    <div class="home-navwrap">
+      <nav class="home-nav" aria-label="Main">
+        <a class="home-brand" href="/" aria-label="Trade Technology Experts home">
+          <img src="/images/logo-lockup.png" alt="Trade Technology Experts" width="154" height="54" />
+        </a>
+        <div class="home-links">
+          <a href="/products">Products</a>
+          <a href="/our-approach">Our Approach</a>
+          <a href="/growth-calculator">Growth Calculator</a>
+        </div>
+        <div class="home-nav-end">
+          <a class="home-nav-cta" href={BOOKING.discovery}>Book a Discovery Call <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
     </div>
-    <div class="shot tall" role="img" aria-label="Screenshot needed: CAE Commission Automation">
-      [SCREENSHOT NEEDED]
-      <span>CAE Commission Automation</span>
-    </div>
+    <section class="home-hero">
+      <p class="home-eyebrow">The Commission Solution for HVAC &amp; Plumbing</p>
+      <h1>Pay your techs,<br />not your spreadsheets.</h1>
+      <p class="sub">Your techs work hard. Paying them shouldn't be hard work. Automate your commissions, simplify payday, and leave the spreadsheets behind.</p>
+      <a class="home-hero-btn" href="/products">See CAE in Action <span aria-hidden="true">→</span></a>
+      <div class="home-shot">
+        <img src="/images/cae-commission-analysis.png" alt="CAE Commission Analysis, demo data" width="1600" height="900" />
+      </div>
+    </section>
   </div>
-</section>
+) : (
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">CAE Commission Automation</p>
+        <h1>Payroll week shouldn’t depend on one person and a spreadsheet.</h1>
+        <p>Trade Technology Experts automates technician commissions and payroll prep for HVAC, plumbing and electrical companies, using the software you already pay for.</p>
+        <a class="btn btn-light" href="#book">Book a Free Discovery Call</a>
+      </div>
+      <div class="shot tall" role="img" aria-label="Screenshot needed: CAE Commission Automation">
+        [SCREENSHOT NEEDED]
+        <span>CAE Commission Automation</span>
+      </div>
+    </div>
+  </section>
+)}
 
 <section class="section">
   <div class="container">
