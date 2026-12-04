@@ -652,23 +652,7 @@ p { margin: 0 0 1em; }
 .value-track .is-short { width: 25%; background: #2a60de; }
 .value-pills { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; color: #3d4c62; font-weight: 600; }
 .value-pills span { background: #e5f6ea; color: #2f8a4c; border-radius: 999px; padding: 4px 10px; font-size: 0.92rem; font-weight: 700; }
-.value-ask { margin: 28px 0 0; font-family: "DM Sans", var(--body); font-size: clamp(1.25rem, 2vw, 28px); font-weight: 700; }
-.value-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  background: #fff;
-  color: #14213d;
-  text-decoration: none;
-  font-family: "DM Sans", var(--body);
-  font-weight: 700;
-  font-size: 1.05rem;
-  border-radius: 999px;
-  padding: 14px 26px;
-}
-.value-btn:hover { color: #14213d; }
-.value-foot { margin: 18px auto 0; max-width: 52rem; color: #b7c4d8; font-size: 0.92rem; line-height: 1.45; }
+.value-foot { margin: 22px auto 0; max-width: 52rem; color: #b7c4d8; font-size: 0.92rem; line-height: 1.45; }
 @media (max-width: 800px) {
   .value { padding: 56px 20px 48px; }
   .value-stats { grid-template-columns: 1fr; gap: 22px; }
