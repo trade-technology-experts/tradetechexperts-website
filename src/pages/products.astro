@@ -249,5 +249,68 @@ import Base from '../layouts/Base.astro';
         <p class="prod-footnote">Illustrative scenario based on 52 weekly pay cycles and a $35 hourly labor cost. Not measured CAE customer results. Software and implementation costs are excluded.</p>
       </div>
     </section>
+
+    <section class="prod-plan" id="plan" aria-labelledby="prod-plan-title">
+      <div class="prod-wrap prod-plan-grid">
+        <div>
+          <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>Built around your business</p>
+          <h2 id="prod-plan-title">Keep your commission plan.<br />Lose the spreadsheets.</h2>
+          <p class="prod-lead">You shouldn't have to change how you compensate your team just to automate commissions. CAE is designed around the pay rules that make sense for your business.</p>
+          <div class="prod-plan-tabs" role="tablist" aria-label="Commission plan examples">
+            <button class="prod-plan-tab on" type="button" role="tab" aria-selected="true" data-dash="margin">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 15l3.2-3.4 2.4 2.2L18 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Gross margin-based commissions</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="revenue">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span>Revenue-based commission tiers</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/><path d="M7 10h10v4.2a5 5 0 0 1-10 0V10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 14.2V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Performance bonuses</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="payment">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Customer payment requirements</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="truck">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18c.6-2.2 2.4-3.4 4.5-3.4s3.9 1.2 4.5 3.4M14 18c.3-1.5 1.4-2.4 2.6-2.4 1.1 0 2.1.8 2.5 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Personal sales and turnover revenue</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="prod-plan-stage" role="tabpanel">
+          <img class="on" data-dash="margin" src="/images/products-plan-margin.png" alt="Gross Margin Commission Scale, illustrative example" width="479" height="691" />
+          <img data-dash="revenue" src="/images/products-plan-revenue.png" alt="Technician Revenue Tiers, illustrative example" width="479" height="691" />
+          <img data-dash="payment" src="/images/products-plan-payment.png" alt="Commission Payment Status, illustrative example" width="479" height="691" />
+          <img data-dash="truck" src="/images/products-plan-truck.png" alt="Truck Revenue Breakdown, sample figures from the HVAC service dashboard" width="479" height="691" />
+        </div>
+      </div>
+    </section>
   </div>
+  <script>
+    const plan = document.querySelector('.prod-plan');
+    if (plan) {
+      const tabs = [...plan.querySelectorAll('.prod-plan-tab')];
+      const imgs = [...plan.querySelectorAll('.prod-plan-stage img')];
+      const show = (i) => {
+        if (!Number.isInteger(i) || i < 0 || i >= tabs.length) return;
+        tabs.forEach((tab, n) => {
+          const on = n === i;
+          tab.classList.toggle('on', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        const dash = tabs[i].dataset.dash || '';
+        imgs.forEach((img) => img.classList.toggle('on', dash !== '' && img.dataset.dash === dash));
+      };
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+      const requested = new URLSearchParams(location.search).get('plan');
+      if (requested !== null) show(Number(requested));
+    }
+  </script>
 </Base>

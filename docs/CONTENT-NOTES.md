@@ -59,7 +59,7 @@ This site rebuilds the 8 pages that were live on tradetechexperts.com (Squarespa
 Dan is focusing on one product, named **CAE Commission Automation**. The site does not say what the letters stand for.
 
 - `/` is a basic ShareWillow-style landing page for that product. Colors stay the current brand (`#03090f`, `#8db6dd`, logo blue and green). ShareWillow’s layout does not depend on its own palette.
-- `/products` is its own page, not a redirect. The approved Products mockup replaces the older layout. `/commission-automation` stays as its own URL. The sample calculation shows the mockup's example numbers only. It does not calculate new rates, because the gross-margin tier boundaries are not specified.
+- `/products` is its own page, not a redirect. The approved Products mockup replaces the older layout. `/commission-automation` stays as its own URL. The sample calculation shows the mockup's example numbers only. It does not calculate new rates, because the gross-margin tier boundaries are not specified. The commission-plan tabs include Performance bonuses, but no dashboard was supplied for that tab, so selecting it does not show a panel.
 - `/use-cases` lists one use case. `/use-cases/automate-technician-commissions-payroll` is that story.
 - Screenshot and result slots are labeled placeholders. Do not drop in images that show customer or company names until those names are blurred.
 - Open placeholders: `[PRODUCT DETAILS NEEDED]`, `[SCREENSHOT NEEDED]`, `[RESULTS NEEDED]`, `[TIMELINE NEEDED]`, `[PRICING APPROACH NEEDED]`.

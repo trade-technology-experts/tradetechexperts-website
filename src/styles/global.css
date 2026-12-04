@@ -336,7 +336,7 @@ p { margin: 0 0 1em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  .btn, .prod-plan-stage img { transition: none; }
 }
 
 /* Basic product layout: labeled slots for screenshots that are not ready yet. */
@@ -1214,17 +1214,51 @@ p { margin: 0 0 1em; }
 .prod-hours-summary dd { margin: 6px 0 0; color: #d5deea; font-size: 0.95rem; }
 .prod-hours .prod-footnote { margin-top: 16px; }
 
+.prod-plan { background: #f1f5fc; padding: 88px 0 96px; }
+.prod-plan-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; align-items: start; }
+.prod-plan h2 { font-size: clamp(2.1rem, 3.6vw, 48px); line-height: 1.12; }
+.prod-plan .prod-lead { margin-top: 18px; }
+.prod-plan-tabs { display: grid; gap: 12px; margin: 28px 0 0; }
+.prod-plan-tab {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  text-align: left; cursor: pointer;
+  background: #fff; color: var(--prod-ink);
+  border: 0; border-radius: 16px;
+  padding: 16px 18px;
+  font-family: "DM Sans", var(--body);
+  font-size: 1.05rem; font-weight: 600; line-height: 1.3;
+  box-shadow: 0 1px 2px rgba(20, 36, 61, 0.05);
+}
+.prod-plan-tab svg { width: 22px; height: 22px; flex: 0 0 auto; color: var(--prod-blue); }
+.prod-plan-tab .chev { margin-left: auto; color: #9aa6b5; }
+.prod-plan-tab span { flex: 1; }
+.prod-plan-tab.on { background: #14213d; color: #fff; }
+.prod-plan-tab.on svg, .prod-plan-tab.on .chev { color: #fff; }
+.prod-plan-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 479 / 691;
+}
+.prod-plan-stage img {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: auto;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.prod-plan-stage img.on { opacity: 1; }
+
 @media (max-width: 980px) {
   .prod-navband { padding: 14px; }
   .prod-wrap { width: min(1360px, calc(100% - 32px)); }
   .prod-hero { padding: 36px 0 28px; }
-  .prod-hero-grid, .prod-auto-grid, .prod-sample-grid, .prod-hours-grid, .prod-cost-grid, .prod-people, .prod-trust, .prod-hours-summary {
+  .prod-hero-grid, .prod-auto-grid, .prod-sample-grid, .prod-hours-grid, .prod-cost-grid, .prod-people, .prod-trust, .prod-hours-summary, .prod-plan-grid {
     grid-template-columns: 1fr;
   }
   .prod-hero h1 { max-width: none; }
   .prod-deskbr { display: none; }
   .prod-trust li { justify-content: flex-start; }
-  .prod-cost, .prod-auto, .prod-sample, .prod-payday, .prod-hours { padding: 48px 0; }
+  .prod-cost, .prod-auto, .prod-sample, .prod-payday, .prod-hours, .prod-plan { padding: 48px 0; }
   .prod-cost-grid article + article { border-left: 0; padding-left: 0; border-top: 1px solid #e6edf5; padding-top: 28px; }
   .prod-hours-summary div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 16px; margin-top: 16px; }
 }
