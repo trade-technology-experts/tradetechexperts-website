@@ -820,8 +820,22 @@ p { margin: 0 0 1em; }
   align-items: flex-end;
   gap: 8px;
 }
-.why-people figure { margin: 0; text-align: center; }
-.why-people img { display: block; height: min(560px, 52vw); width: auto; margin: 0 auto; }
+.why-people figure {
+  margin: 0;
+  text-align: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.why-people figure:first-child { max-width: 373px; }
+.why-people figure:last-child { max-width: 417px; }
+.why-people img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0 auto;
+}
 .why-name, .why-role { display: block; }
 .why-name {
   margin-top: 16px;
@@ -933,7 +947,6 @@ p { margin: 0 0 1em; }
   .why { padding: 40px 20px 0; }
   .why-top { grid-template-columns: 1fr; }
   .why-people { justify-content: center; }
-  .why-people img { height: 280px; }
   .why-stats { grid-template-columns: 1fr; }
   .why-stats > div + div { border-left: 0; border-top: 2px solid #d5dbe6; padding-top: 28px; margin-top: 28px; }
   .demo-top { padding: 40px 20px 48px; }
