@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import StartHere from '../components/StartHere.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+import { BOOKING } from '../site';
+
+const pillars = [
+  { title: 'Assess', text: 'Get a clear view of where your trade business stands today, including what’s working, what’s not, and what’s holding you back.' },
+  { title: 'Prioritize', text: 'Cut through the noise and focus on what will make the biggest difference in the next 90 days.' },
+  { title: 'Act', text: 'Leave with a practical plan and defined next steps so you can move forward with clarity and confidence.' },
+];
+
+const features = [
+  {
+    title: 'Turn Goals Into a 90-Day Action Plan',
+    text: 'Get a clear, visual roadmap for the quarter so everyone on your team knows what to focus on and how it connects to your long-term goals.',
+    bullets: ['Set your direction', 'Choose this quarter’s priorities', 'Connect actions to long-term goals'],
+    img: '/images/plan-action.webp',
+    w: 1200, h: 896,
+  },
+  {
+    title: 'Track the Numbers That Drive Growth',
+    text: 'Take an honest look at your business with a structured SWOT analysis. Identify what’s working, where the opportunities are, and the obstacles you need to address this quarter.',
+    bullets: ['Review strengths and opportunities', 'Surface obstacles early', 'Focus where it matters'],
+    img: '/images/plan-swot.webp',
+    w: 1200, h: 896,
+  },
+  {
+    title: 'Build Accountability Across Your Team',
+    text: 'Turn your plan into action with clear goals, ownership, and measurable results. Keep your team aligned and make adjustments as you go.',
+    bullets: ['Set measurable goals', 'Assign clear owners', 'Review and adjust each quarter'],
+    img: '/images/plan-accountability.png',
+    w: 1220, h: 973,
+  },
+];
+---
+<Base
+  title="90-Day Planning Session | Trade Technology Experts"
+  description="A focused one-hour working session to identify your priorities and map the next quarter for your electrical, HVAC or plumbing business."
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">1 Hour · 90-Day Planning Session</p>
+        <h1>Get clear on the next 90 days.</h1>
+        <p>A focused working session to identify your priorities and map the next quarter for your trade business.</p>
+        <a class="btn btn-light" href="#book">Plan my next 90 days</a>
+      </div>
+      <img class="hero-photo end" src="/images/hero-90-day.webp" alt="" width="1672" height="941" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">A plan you can actually use</p>
+        <h2>Three steps. No mystery.</h2>
+      </div>
+      <ol class="steps">
+        {pillars.map((p, i) => (
+          <li>
+            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-intro">
+        <h2>What your 90-Day Plan Looks Like</h2>
+        <p class="lead">Your planning session turns big goals into clear priorities you can review, measure, and adjust throughout the quarter.</p>
+      </div>
+      {features.map((f) => (
+        <div class="feature">
+          <div>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            <ul class="checklist">{f.bullets.map((b) => <li>{b}</li>)}</ul>
+          </div>
+          <img src={f.img} alt={f.title} width={f.w} height={f.h} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Our Team</h2>
+      <div class="team" style="margin-top:2.5rem">
+        <article class="team-member">
+          <img src="/images/team-dan-james.webp" alt="Dan James" width="1200" height="896" loading="lazy" />
+          <h3>Daniel James</h3>
+          <p>Dan James helps blue-collar business owners build stronger, more profitable companies by connecting practical business experience with modern technology and AI.</p>
+          <p>A master electrician and entrepreneur, Dan founded Black Diamond Experts in 2009 and grew it into a multi-trade electrical, plumbing, and HVAC company that earned seven Best of State awards and became one of the top home service companies in the state. In 2021, he partnered with industry veterans who had successfully built and sold their own companies. Together, they accelerated growth before selling Black Diamond in 2023.</p>
+          <p>That journey gave Dan firsthand experience in mergers and acquisitions, quality of earnings reviews, due diligence, and preparing a business for sale. His ongoing work with those partners continues to shape his approach to growth and building enterprise value.</p>
+          <p>Through Trade Technology Experts, Dan helps owners strengthen leadership, improve financial visibility, and put software and automation to work—drawing on experience to guide growth, acquisitions, and eventual exits.</p>
+        </article>
+        <article class="team-member">
+          <img src="/images/team-timothy-wood.webp" alt="Timothy Wood" width="1200" height="896" loading="lazy" />
+          <h3>Timothy Wood</h3>
+          <p>Timothy Wood brings 17 years of experience in the home service industry, with leadership roles spanning operations and finance. He has served as a Director, General Manager, Chief Financial Officer, and Controller. He is Nexstar trained, has extensive experience with ServiceTitan, and holds a bachelor’s degree in accounting and entrepreneurship.</p>
+          <p>Timothy has contributed to substantial business growth throughout his career. During his tenure, Scott Hale Plumbing, Heating and Air grew from $2 million to $12 million in sales. At Black Diamond Experts, he also established the Southern Utah location.</p>
+        </article>
+        <article class="team-member">
+          <img src="/images/team-steve-james.webp" alt="Steve James" width="1200" height="896" loading="lazy" />
+          <h3>Steve James</h3>
+          <p class="role">Inventory &amp; Real Estate</p>
+          <p>Steve James helps home-service and blue-collar businesses strengthen the operations that keep their teams working—from fleet management and warehouse organization to truck stock, inventory, and commercial property decisions.</p>
+          <p>His experience spans marketing, accounting, and operational management, giving him a broad understanding of how decisions across the business affect costs, efficiency, and growth. At Trade Technology Experts, Steve helps owners develop practical processes for managing vehicles, equipment, and materials, while navigating real estate leases and purchases.</p>
+          <p>Steve brings a hands-on perspective to coaching, helping businesses stay organized, control costs, and give their crews the resources they need to succeed.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <StartHere />
+
+  <ClosingBand
+    heading="Build your next 90-day plan"
+    cta="Book Your Planning Session"
+    href={BOOKING.ninetyDayLink}
+  />
+
+  <section class="section" id="book">
+    <div class="container">
+      <div class="narrow" style="margin-bottom:2rem">
+        <h2>Book Your 90-Day Planning Session</h2>
+        <p class="lead">If you're interested in working with us, complete the form with a few details about your project. We'll review your message and get back to you within 48 hours.</p>
+      </div>
+      <div class="embed narrow">
+        <iframe src={BOOKING.ninetyDay} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="gaq3swiX6RJXJwceEytg_1790612287308" allow="payment" title="Book your 90-day planning session"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>

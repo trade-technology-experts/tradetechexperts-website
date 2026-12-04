@@ -1,0 +1,35 @@
+# Netlify settings for tradetechexperts.com
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Squarespace-only URLs that no longer exist: send visitors to the homepage.
+[[redirects]]
+  from = "/cart"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/cart/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/s/*"
+  to = "/"
+  status = 301
+
+# Old Squarespace sitemap location
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/sitemap-index.xml"
+  status = 301
+
+# Cache images and fonts for a long time; HTML stays fresh.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -1,0 +1,16 @@
+---
+interface Props {
+  heading: string;
+  text?: string;
+  cta: string;
+  href: string;
+}
+const { heading, text, cta, href } = Astro.props;
+---
+<section class="closing band">
+  <div class="container">
+    <h2>{heading}</h2>
+    {text && <p>{text}</p>}
+    <a class="btn btn-light" href={href}>{cta}</a>
+  </div>
+</section>
