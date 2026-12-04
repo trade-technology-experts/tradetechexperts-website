@@ -42,7 +42,7 @@ const steps = [
           <a href="/growth-calculator">Growth Calculator</a>
         </div>
         <div class="home-nav-end">
-          <a class="home-nav-cta" href={BOOKING.discovery}>Book a Discovery Call <span aria-hidden="true">↗</span></a>
+          <a class="home-nav-cta" href="#book">Book a Discovery Call <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </div>
@@ -134,7 +134,61 @@ const steps = [
       const requested = new URLSearchParams(location.search).get('tab');
       if (requested !== null) show(Number(requested));
     }
-  </script>
+    </script>
+  <section class="why">
+    <div class="why-top">
+      <div class="why-copy">
+        <p class="why-eyebrow">Why we built CAE<span class="why-line" aria-hidden="true"></span></p>
+        <h2>Built from experience.<br />Designed to make a difference.</h2>
+        <p>We know what it takes to build, operate and scale a successful home service business — because we've done it ourselves.</p>
+        <p>Dan James founded Black Diamond Experts in 2009. Timothy Wood brings 17 years of home service experience, with executive leadership in operations and finance.</p>
+        <p>We built CAE to simplify complex commissions, reduce administrative work and give business owners more time to focus on growth.</p>
+        <p class="why-closer">Better technology. Stronger teams. Smarter businesses.</p>
+      </div>
+      <div class="why-people">
+        <figure>
+          <img src="/images/why-dan.png" alt="Daniel James" width="640" height="800" />
+          <figcaption>
+            <span class="why-name">Daniel James</span>
+            <span class="why-role">Founder &amp; CEO</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="/images/why-tim.png" alt="Timothy Wood" width="640" height="800" />
+          <figcaption>
+            <span class="why-name">Timothy Wood</span>
+            <span class="why-role">Operations &amp; Finance</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="why-rule"></div>
+    <div class="why-stats">
+      <div>
+        <p class="why-big">17 years</p>
+        <p class="why-lbl">Tim's home service<br />industry experience</p>
+      </div>
+      <div>
+        <p class="why-big">7x</p>
+        <p class="why-lbl">Best of State awards earned by<br />Black Diamond Experts</p>
+      </div>
+    </div>
+  </section>
+  <section class="demo" id="book">
+    <div class="demo-top">
+      <p class="demo-eyebrow"><span class="dot" aria-hidden="true"></span>Let's talk commissions</p>
+      <h2>Your next payday<br />just got easier.</h2>
+      <p class="demo-desc">Discover how CAE can simplify commissions for your HVAC or plumbing business. Schedule a personalized 30-minute demo with our team.</p>
+      <ul class="demo-checks">
+        <li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Review your existing commission structure</li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>See CAE in action</li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Discover opportunities to save time and simplify payday</li>
+      </ul>
+    </div>
+    <div class="demo-card">
+      <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_home_book" title="Book a free discovery call"></iframe>
+    </div>
+  </section>
 ) : (
   <section class="hero">
     <div class="container hero-grid">
@@ -152,6 +206,7 @@ const steps = [
   </section>
 )}
 
+{!approvedHero && (
 <section class="section">
   <div class="container">
     <div class="section-intro">
@@ -249,3 +304,4 @@ const steps = [
     </div>
   </div>
 </section>
+)}
