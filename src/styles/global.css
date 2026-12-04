@@ -427,6 +427,13 @@ p { margin: 0 0 1em; }
   color: #dbe8ff;
   font-weight: 600;
 }
+.home-eyebrow span {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.86em;
+  letter-spacing: 0.18em;
+  opacity: 0.92;
+}
 .home-hero h1 {
   font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
   font-weight: 500;

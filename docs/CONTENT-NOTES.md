@@ -56,7 +56,7 @@ This site rebuilds the 8 pages that were live on tradetechexperts.com (Squarespa
 
 ## Dec 4: commission focus (basic layout)
 
-Dan is focusing on one product, named **CAE Commission Automation**. The site does not say what the letters stand for.
+Dan is focusing on one product, named **CAE Commission Automation**. On the homepage hero, CAE is spelled out as Commission Automation Expert (CAE).
 
 - `/` is a basic ShareWillow-style landing page for that product. Colors stay the current brand (`#03090f`, `#8db6dd`, logo blue and green). ShareWillow’s layout does not depend on its own palette.
 - `/products` is its own page, not a redirect. The approved Products mockup replaces the older layout. `/commission-automation` stays as its own URL. The sample calculation shows the mockup's example numbers only. It does not calculate new rates, because the gross-margin tier boundaries are not specified. The commission-plan tabs include the supplied Performance bonuses example ($9,355 included, $935,500 collected against a $250,000 target). Those figures are shown as given.
