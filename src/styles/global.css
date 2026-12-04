@@ -667,3 +667,97 @@ p { margin: 0 0 1em; }
   .chip-wink { width: 132px; height: 120px; }
   .chip-st, .chip-hcp, .chip-qb, .chip-sm8 { height: 72px; padding: 0 16px; }
 }
+
+.ci {
+  background: #e3edfd;
+  color: #14243d;
+  padding: 50px 20px 70px;
+  text-align: center;
+}
+.ci-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: "DM Sans", var(--body);
+  font-size: clamp(0.85rem, 1.5vw, 22px);
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #2f65e3;
+}
+.ci-eyebrow .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2f65e3;
+  flex: 0 0 auto;
+}
+.ci h2 {
+  margin: 36px 0 0;
+  font-family: "DM Sans", var(--body);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 52px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #14243d;
+}
+.ci-desc {
+  margin: 34px auto 0;
+  max-width: 980px;
+  font-family: "DM Sans", var(--body);
+  font-size: clamp(1.05rem, 2.2vw, 32px);
+  line-height: 1.45;
+  color: #677489;
+  font-weight: 400;
+}
+.ci-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 72px;
+}
+.ci-tab {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  background: #fff;
+  color: #3d4a5f;
+  font-family: "DM Sans", var(--body);
+  font-size: clamp(0.95rem, 1.6vw, 24px);
+  font-weight: 500;
+  padding: 0 32px;
+  height: 70px;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(20, 36, 61, 0.04);
+}
+.ci-tab.on { background: #22549c; color: #fff; }
+.ci-stage {
+  position: relative;
+  width: min(1400px, 100%);
+  margin: 32px auto 0;
+  aspect-ratio: 1102 / 838;
+}
+.ci-stage img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.ci-stage img.on { opacity: 1; }
+@media (max-width: 700px) {
+  .ci { padding: 40px 16px 48px; }
+  .ci-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-top: 36px;
+    padding-bottom: 6px;
+  }
+  .ci-tab { flex: 0 0 auto; height: 52px; padding: 0 18px; }
+}

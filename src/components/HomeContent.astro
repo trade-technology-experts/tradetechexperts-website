@@ -100,6 +100,41 @@ const steps = [
       <div class="chip pill chip-sm8"><img src="/images/lg-servicem8.png" alt="ServiceM8" /></div>
     </div>
   </section>
+  <section class="ci" id="commission-intelligence">
+    <p class="ci-eyebrow"><span class="dot" aria-hidden="true"></span>Commission intelligence</p>
+    <h2>Know your numbers.<br />Own your payday.</h2>
+    <p class="ci-desc">From earned commissions to pending payments and performance bonuses, see the numbers that matter without digging through spreadsheets.</p>
+    <div class="ci-tabs" role="tablist" aria-label="Commission intelligence">
+      <button class="ci-tab on" type="button" role="tab" aria-selected="true" data-i="0">Payable commissions</button>
+      <button class="ci-tab" type="button" role="tab" aria-selected="false" data-i="1">Pending payments</button>
+      <button class="ci-tab" type="button" role="tab" aria-selected="false" data-i="2">Performance bonuses</button>
+      <button class="ci-tab" type="button" role="tab" aria-selected="false" data-i="3">Gross margins</button>
+    </div>
+    <div class="ci-stage">
+      <img class="on" src="/images/dash-payable.png" alt="Payable commissions, demo dataset" width="1102" height="526" />
+      <img src="/images/dash-pending.png" alt="Pending payments, demo dataset" width="1102" height="565" />
+      <img src="/images/dash-bonus.png" alt="Performance bonuses, demo dataset" width="1102" height="589" />
+      <img src="/images/dash-margin.png" alt="Gross margins, demo dataset" width="1102" height="838" />
+    </div>
+  </section>
+  <script>
+    const root = document.querySelector('.ci');
+    if (root) {
+      const tabs = [...root.querySelectorAll('.ci-tab')];
+      const imgs = [...root.querySelectorAll('.ci-stage img')];
+      const show = (i) => {
+        tabs.forEach((tab, n) => {
+          const on = n === i;
+          tab.classList.toggle('on', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        imgs.forEach((img, n) => img.classList.toggle('on', n === i));
+      };
+      tabs.forEach((tab) => tab.addEventListener('click', () => show(Number(tab.dataset.i))));
+      const requested = new URLSearchParams(location.search).get('tab');
+      if (requested !== null) show(Number(requested));
+    }
+  </script>
 ) : (
   <section class="hero">
     <div class="container hero-grid">
