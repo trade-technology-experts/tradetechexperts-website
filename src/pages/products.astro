@@ -69,46 +69,51 @@ import Base from '../layouts/Base.astro';
 
     <section class="prod-cost" aria-labelledby="prod-cost-title">
       <div class="prod-wrap">
-        <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>The hidden cost of manual commissions</p>
-        <h2 id="prod-cost-title">Spreadsheets are costing you more than time.</h2>
-        <p class="prod-lead prod-cost-lead">Every manual calculation, missed invoice and payroll correction adds up. Here's what managing commissions manually could look like for a growing HVAC or plumbing business.</p>
+        <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>The true cost of manual commissions</p>
+        <h2 id="prod-cost-title">Your spreadsheets could be costing you $46,000 a year.</h2>
+        <p class="prod-lead prod-cost-lead">For a growing HVAC or plumbing business, commission processing costs extend beyond payroll preparation. Between administrative labor, leadership time and potential overpayments, the expenses quickly add up.</p>
         <div class="prod-cost-grid">
           <article>
-            <span class="prod-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4.2l2.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <p class="prod-stat">208 hours</p>
-            <p class="prod-stat-label">Spent calculating commissions annually</p>
-            <h3>Get your time back.</h3>
-            <p>Just four hours a week spent preparing commissions adds up to 26 full workdays every year.</p>
-            <p class="prod-formula">4 hours × 52 weeks</p>
+            <p class="prod-cost-num">01</p>
+            <p class="prod-cost-stat">585 hrs</p>
+            <h3>Reclaim your team's time.</h3>
+            <p>Three employees spending 30 combined hours per pay cycle. A 75% reduction could return nearly 15 workweeks annually.</p>
           </article>
           <article>
-            <span class="prod-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </span>
-            <p class="prod-stat">$7,280</p>
-            <p class="prod-stat-label">Annual administrative labor cost</p>
-            <h3>Less overhead. More opportunity.</h3>
-            <p>At an administrative labor cost of $35 per hour, manual commission calculations can become a significant recurring expense.</p>
-            <p class="prod-formula">208 hours × $35/hour</p>
+            <p class="prod-cost-num">02</p>
+            <p class="prod-cost-stat">$28,275</p>
+            <h3>Reduce administrative costs.</h3>
+            <p>Recover valuable labor capacity across two administrators and one business leader.</p>
           </article>
           <article>
-            <span class="prod-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.2" r="0.9" fill="currentColor"/></svg>
-            </span>
-            <p class="prod-stat">$6,000</p>
-            <p class="prod-stat-label">Potential annual overpayments</p>
-            <h3>Small errors add up.</h3>
-            <p>If your business pays $50,000 in monthly commissions, even a 1% overpayment would cost $6,000 over a year.</p>
-            <p class="prod-formula">$50,000 × 1% × 12 months</p>
+            <p class="prod-cost-num">03</p>
+            <p class="prod-cost-stat">$13.5K–$18K</p>
+            <h3>Reduce costly overpayments.</h3>
+            <p>A projected 90% reduction in assumed overpayments on $300K–$400K in annual commissions.</p>
           </article>
         </div>
-        <div class="prod-total">
-          <p class="prod-total-amt">$13,280</p>
-          <p class="prod-total-label">In potential annual labor costs and overpayments.</p>
-          <p class="prod-footnote">Illustrative business scenario. Actual costs and potential savings vary.</p>
+        <div class="prod-cost-bar">
+          <div>
+            <p class="prod-cost-kicker">Potential annual savings</p>
+            <p class="prod-cost-big">$42K–$46K</p>
+            <p>Administrative labor and potential overpayment reductions combined.</p>
+          </div>
+          <div>
+            <p class="prod-cost-kicker">Leadership time reclaimed</p>
+            <p class="prod-cost-big">195 hours</p>
+            <p>Nearly five full workweeks to focus on leading your team and growing your business.</p>
+          </div>
         </div>
+        <article class="prod-cost-time">
+          <h3>Annual commission processing time</h3>
+          <div class="prod-cost-row"><span>Manual processing</span><strong>780 hours</strong></div>
+          <div class="prod-cost-track" aria-hidden="true"><span class="is-full"></span></div>
+          <div class="prod-cost-row"><span>With automation — projected</span><strong class="is-blue">195 hours</strong></div>
+          <div class="prod-cost-track" aria-hidden="true"><span class="is-short"></span></div>
+          <p class="prod-cost-cut">75% projected reduction</p>
+          <p class="prod-cost-reclaim">585 hours potentially reclaimed annually.</p>
+        </article>
+        <p class="prod-footnote">Illustrative annual projections based on assumed processing costs, a 75% reduction in labor hours and a 90% reduction in overpayments. Actual results vary. CAE costs excluded.</p>
       </div>
     </section>
 
