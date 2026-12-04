@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { BOOKING } from '../site';
 
 // The sample panel shows one illustrative state from the approved mockup.
 // Gross-margin tier boundaries are not in the repo or the mockup, so the
@@ -10,6 +11,7 @@ import Base from '../layouts/Base.astro';
   description="CAE Commission Automation applies your compensation rules to job data so commission preparation takes less manual work."
   hideHeader
   loadDisplayFonts
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
 >
   <div class="prod">
     <div class="prod-navband">
@@ -224,35 +226,44 @@ import Base from '../layouts/Base.astro';
       </div>
     </section>
 
-    <section class="prod-hours" aria-labelledby="prod-hours-title">
-      <div class="prod-wrap">
-        <h2 id="prod-hours-title">What could your business do with 260 hours back?</h2>
-        <p class="prod-hours-sub">Imagine reducing your weekly commission preparation from six hours to just one.</p>
-        <div class="prod-hours-grid">
-          <article>
-            <p class="prod-hours-kicker">Before automation</p>
-            <p class="prod-hours-num">6 hrs</p>
-            <p class="prod-hours-label">Weekly commission preparation</p>
-            <div class="prod-bar" aria-hidden="true"><span style="width: 100%"></span></div>
-            <p class="prod-hours-cost">$10,920/year</p>
-            <p class="prod-hours-label">Administrative labor cost</p>
-          </article>
-          <article>
-            <p class="prod-hours-kicker prod-hours-kicker-after">After automation — example</p>
-            <p class="prod-hours-num prod-hours-num-after">1 hr</p>
-            <p class="prod-hours-label">Weekly commission review</p>
-            <div class="prod-bar" aria-hidden="true"><span class="is-short" style="width: 16.7%"></span></div>
-            <p class="prod-hours-cost prod-hours-cost-after">$1,820/year</p>
-            <p class="prod-hours-label">Administrative labor cost</p>
-          </article>
+    <section class="value prod-value" aria-labelledby="prod-value-title">
+      <p class="value-eyebrow"><span class="dot" aria-hidden="true"></span>The real value of commission automation</p>
+      <h2 id="prod-value-title">What would you do with <span>$46,000 and 585 hours</span> back?</h2>
+      <p class="value-lead">Manual commission calculations can cost your business more than you realize. Reclaim valuable time, reduce costly errors and reinvest in what matters most — your people and your growth.</p>
+      <div class="value-stats">
+        <div>
+          <p class="value-num">$42K–$46K</p>
+          <p class="value-name">Potential annual savings</p>
+          <p class="value-note">Reduced administrative costs and commission overpayments.</p>
         </div>
-        <dl class="prod-hours-summary">
-          <div><dt>260 hrs</dt><dd>Potential time reclaimed annually</dd></div>
-          <div><dt>$9,100</dt><dd>Potential annual labor savings</dd></div>
-          <div><dt>83%</dt><dd>Illustrative reduction in processing time</dd></div>
-        </dl>
-        <p class="prod-footnote">Illustrative scenario based on 52 weekly pay cycles and a $35 hourly labor cost. Not measured CAE customer results. Software and implementation costs are excluded.</p>
+        <div>
+          <p class="value-num">585 hrs</p>
+          <p class="value-name">Time back every year</p>
+          <p class="value-note">Nearly 15 full workweeks reclaimed across your team.</p>
+        </div>
+        <div>
+          <p class="value-num">195 hrs</p>
+          <p class="value-name">Leadership time back</p>
+          <p class="value-note">More time to lead, strategize and grow your business.</p>
+        </div>
       </div>
+      <article class="value-card">
+        <h3>Less time behind a spreadsheet.</h3>
+        <div class="value-row">
+          <span>Manual commission processing</span>
+          <strong>780 hrs/year</strong>
+        </div>
+        <div class="value-track" aria-hidden="true"><span class="is-full"></span></div>
+        <div class="value-row">
+          <span>With automation — projected</span>
+          <strong class="is-blue">195 hrs/year</strong>
+        </div>
+        <div class="value-track" aria-hidden="true"><span class="is-short"></span></div>
+        <p class="value-pills"><span>75% projected reduction</span> 585 hours reclaimed</p>
+      </article>
+      <p class="prod-value-ask">What could automation save your business?</p>
+      <a class="prod-value-btn" href="/growth-calculator">Calculate Your Potential Savings <span aria-hidden="true">→</span></a>
+      <p class="value-foot">Illustrative projections based on a three-person team, 26 annual pay cycles and assumed reductions in processing time and overpayments. Actual results vary. CAE costs excluded.</p>
     </section>
 
     <section class="prod-plan" id="plan" aria-labelledby="prod-plan-title">
@@ -319,4 +330,27 @@ import Base from '../layouts/Base.astro';
       if (requested !== null) show(Number(requested));
     }
   </script>
+  <div class="prod">
+    <section class="prod-book" id="book" aria-labelledby="prod-book-title">
+      <div class="prod-wrap prod-book-panel">
+        <div class="prod-book-copy">
+          <p class="prod-book-eyebrow"><span class="dot" aria-hidden="true"></span>Your time is worth more</p>
+          <h2 id="prod-book-title">Let's put your commission structure to work.</h2>
+          <p class="prod-book-lead">You've seen what manual commissions could be costing your business. Now let's explore what automation could do for yours.</p>
+          <hr />
+          <p class="prod-book-sub">In your 30-minute demo, we'll:</p>
+          <ul class="prod-book-checks">
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Review your current commission process.</li>
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Explore your existing pay rules and compensation structure.</li>
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Show you how CAE calculates commissions.</li>
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Identify opportunities to save time and reduce errors.</li>
+          </ul>
+          <p class="prod-book-small">Personalized to your business. Practical solutions. No obligation.</p>
+        </div>
+        <div class="prod-book-card">
+          <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_products_book" title="Book a CAE product demo"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
 </Base>
