@@ -114,9 +114,14 @@ const schema = {
       gtag('config', ga4);
     </script>
 
-    <!-- LeadConnector embed helpers (resize booking calendars, surveys and forms) -->
+    <!-- LeadConnector embed helpers (resize booking calendars, surveys and forms).
+         A page that already includes a form embed script gets only that script.
+         Also loading the ttexperts.com copy hides those calendars once the
+         Free Service Metrics Guide popup is gone. -->
     {embedScripts.map((src) => <script is:inline src={src}></script>)}
-    <script is:inline src="https://api.ttexperts.com/js/form_embed.js"></script>
+    {!embedScripts.some((src) => src.includes('form_embed.js')) && (
+      <script is:inline src="https://api.ttexperts.com/js/form_embed.js"></script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -171,26 +176,5 @@ const schema = {
       data-widget-id="6a4fd10788718db6dd820c3c"
       data-source="WEB_USER"
     ></script>
-
-    <!-- LeadConnector popup form "Free Service Metrics Guide" (shows after 8 seconds, as on the live site) -->
-    <iframe
-      src="https://api.ttexperts.com/widget/form/qxkYmCvPy6DLWoNSkhXn"
-      style="display:none;width:100%;height:100%;border:none;border-radius:8px"
-      id="popup-qxkYmCvPy6DLWoNSkhXn"
-      data-layout="{'id':'POPUP'}"
-      data-trigger-type="showAfter"
-      data-trigger-value="8"
-      data-activation-type="alwaysActivated"
-      data-activation-value=""
-      data-deactivation-type="leadCollected"
-      data-deactivation-value=""
-      data-form-name="Free Service Metrics Guide"
-      data-height="undefined"
-      data-layout-iframe-id="popup-qxkYmCvPy6DLWoNSkhXn"
-      data-form-id="qxkYmCvPy6DLWoNSkhXn"
-      data-cookie-consent="true"
-      data-cookie-consent-provider="auto"
-      data-modal-height="400"
-      title="Free Service Metrics Guide"></iframe>
   </body>
 </html>

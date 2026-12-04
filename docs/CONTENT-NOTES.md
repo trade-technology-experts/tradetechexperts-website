@@ -19,7 +19,7 @@ This site rebuilds the 8 pages that were live on tradetechexperts.com (Squarespa
 
 - Google Analytics 4 property `G-4MMNKVJZJM`
 - LeadConnector chat widget (`6a4fd10788718db6dd820c3c`)
-- LeadConnector popup form "Free Service Metrics Guide" (`qxkYmCvPy6DLWoNSkhXn`, shows after 8 seconds on every page, as on the live site)
+- LeadConnector popup form "Free Service Metrics Guide" was removed from the draft at Evelin's request. It no longer shows after 8 seconds. The chat widget stays. The booking calendars stay.
 - Booking calendars: discovery `AHP4ONytZFyLeUBvJu3V`, commission `g0yaw0yEtgk2G44eNHY9`, 90-day `gaq3swiX6RJXJwceEytg` (plus the `90-day-planning-session` booking link)
 - Surveys: commission `Pw4IPg1Vv1QzsS6Evlfj`, business growth `lDv2W1XS4UuSTHx3Itex`
 
@@ -51,7 +51,7 @@ This site rebuilds the 8 pages that were live on tradetechexperts.com (Squarespa
 - [ ] **"Book a 90-Day Clarity Meeting"** on `/our-approach` opens the general discovery calendar, not the 90-day calendar. Intended?
 - [ ] **Logo:** the only logo available is a picture with a black background (cropped for the header). Please export a transparent PNG or SVG logo and a square icon for the favicon.
 - [ ] **Wink Toolbox logo** appears in the "tools we integrate with" row. Confirm it should stay.
-- [ ] **Popup on survey pages:** the popup shows on every page, including the post-booking survey pages, as on the live site. Turn it off there?
+- [x] **Popup:** removed from the draft at Evelin's request. It no longer covers the booking calendar.
 - [ ] **`/coaching`:** unique copy or a redirect to `/`? It currently shows the same homepage as `/`.
 
 ## Dec 4: commission focus (basic layout)
