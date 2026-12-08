@@ -28,6 +28,12 @@
   to = "/sitemap-index.xml"
   status = 301
 
+# Our Approach page was removed.
+[[redirects]]
+  from = "/our-approach"
+  to = "/"
+  status = 301
+
 # Cache images and fonts for a long time; HTML stays fresh.
 [[headers]]
   for = "/images/*"
