@@ -17,7 +17,7 @@ interface Props {
   loadDisplayFonts?: boolean;
 }
 
-const { title, description, canonicalPath, embedScripts = [], image = '/images/logo.webp', hideHeader = false, loadDisplayFonts = false } = Astro.props;
+const { title, description, canonicalPath, embedScripts = [], image = '/images/og-logo-2026.png', hideHeader = false, loadDisplayFonts = false } = Astro.props;
 const path = canonicalPath ?? (Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/');
 const currentPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
 const nav = [
@@ -37,8 +37,8 @@ const schema = {
   name: SITE.name,
   legalName: SITE.legalName,
   url: SITE.url,
-  logo: `${SITE.url}/images/logo.webp`,
-  image: `${SITE.url}/images/logo.webp`,
+  logo: `${SITE.url}/images/logo-full-2026.png`,
+  image: `${SITE.url}/images/og-logo-2026.png`,
   email: SITE.email,
   telephone: `+1-${SITE.phone}`,
   address: {
@@ -129,7 +129,7 @@ const schema = {
     <header class="site-header">
       <div class="container header-inner">
         <a href="/" class="brand" aria-label="Trade Technology Experts home">
-          <img src="/images/logo-header.webp" alt="Trade Technology Experts" width="220" height="70" />
+          <img src="/images/logo-header-2026.webp" alt="Trade Technology Experts" width="167" height="70" />
         </a>
         <nav aria-label="Main">
           {nav.map((item) => item.href === '/products' ? (
