@@ -1,0 +1,394 @@
+---
+import Base from '../../layouts/Base.astro';
+import HomeNav from '../../components/HomeNav.astro';
+import MarginScale from '../../components/MarginScale.astro';
+import { BOOKING } from '../../site';
+
+const coral = '#e36a58';
+const orange = '#f08a2a';
+const amber = '#e6b325';
+const sky = '#5aa8ee';
+const green = '#2f9d57';
+const blue = '#2860e0';
+
+const heroScale = [
+  { label: 'Under 40%', pct: '5%', width: '38%', color: coral },
+  { label: '41–45%', pct: '7%', width: '55%', color: orange },
+  { label: '46–50%', pct: '9%', width: '70%', color: amber },
+  { label: '51–55%', pct: '11%', width: '85%', color: sky },
+  { label: '56%+', pct: '13%', width: '100%', color: green },
+];
+
+const slidingScale = [
+  { label: 'Under 40%', pct: '5%', width: '38%', color: coral },
+  { label: '41–45%', pct: '7%', width: '54%', color: orange },
+  { label: '46–50%', pct: '9%', width: '70%', color: amber },
+  { label: '51–55%', pct: '11%', width: '85%', color: sky },
+  { label: '56%+', pct: '13%', width: '100%', color: green },
+];
+
+const revenueTiers = [
+  { label: 'Under $40K', pct: '', width: '40%', color: blue },
+  { label: '$40K–$60K', pct: '', width: '60%', color: blue },
+  { label: '$60K–$80K', pct: '', width: '80%', color: blue },
+  { label: '$80K+', pct: '', width: '100%', color: blue },
+];
+
+const payPlan = [
+  'Commission rates',
+  'Revenue and profit thresholds',
+  'Performance bonuses',
+  'Payment requirements',
+];
+
+const simplified = [
+  'Automated calculations',
+  'Consistent application of pay rules',
+  'Clear commission breakdowns',
+  'Organized payroll review',
+];
+
+const demoChecks = [
+  'Review your current compensation structure.',
+  'Explore your commission tiers and bonus rules.',
+  'See how CAE can handle complex calculations.',
+  'Discuss how automation could fit your existing workflow.',
+];
+---
+<Base
+  title="Custom Commission Structures | Trade Technology Experts"
+  description="CAE automates custom commission structures, from gross margin scales and revenue tiers to performance bonuses, around the pay rules your business already uses."
+  hideHeader
+  loadDisplayFonts
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
+>
+  <div class="prod">
+    <div class="prod-navband">
+      <HomeNav />
+    </div>
+
+    <section class="prod-hero ccs-hero" aria-labelledby="ccs-hero-title">
+      <div class="prod-wrap prod-hero-grid">
+        <div class="prod-hero-copy">
+          <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>Custom commission structures</p>
+          <h1 id="ccs-hero-title">Your business.<br />Your pay rules. <span class="ccs-accent">Our automation.</span></h1>
+          <p class="prod-lead">No two businesses compensate their teams the same way. From gross margin-based commissions to revenue tiers and performance bonuses, CAE is designed to handle the complexity of your compensation structure.</p>
+          <a class="prod-btn ccs-btn" href="/products#sample-calculation">See How CAE Works <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="ccs-frame">
+          <article class="ccs-card">
+            <h2>Gross Margin Commission Scale</h2>
+            <p class="ccs-card-sub">Example compensation structure</p>
+            <MarginScale rows={heroScale} />
+            <hr />
+            <p class="ccs-caption">Reward profitability, not just sales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ccs-compare" aria-labelledby="ccs-compare-title">
+      <div class="prod-wrap">
+        <div class="ccs-center">
+          <p class="prod-kicker prod-kicker-center"><span class="prod-dot" aria-hidden="true"></span>Smarter compensation starts here</p>
+          <h2 id="ccs-compare-title">Not every $10,000 job<br />is worth the same.</h2>
+          <p class="prod-lead">Two technicians can generate the same revenue but deliver very different profits. Your commission structure should reflect that.</p>
+        </div>
+        <div class="ccs-job-grid">
+          <article class="ccs-job">
+            <p class="ccs-job-kicker">Job A · HVAC installation</p>
+            <p class="ccs-rev-label">Total job revenue</p>
+            <p class="ccs-rev">$10,000</p>
+            <hr />
+            <p class="ccs-kv"><span>Job cost</span><strong>$6,500</strong></p>
+            <p class="ccs-kv"><span>Gross profit</span><strong>$3,500</strong></p>
+            <div class="ccs-margin is-a">
+              <p class="ccs-margin-top"><span>Gross profit margin</span><strong>35%</strong></p>
+              <span class="ccs-track" aria-hidden="true"><span style="width:35%;background:#a86420"></span></span>
+            </div>
+            <p class="ccs-kv"><span>Commission rate</span><strong class="is-a">5%</strong></p>
+            <p class="ccs-kv"><span>Technician commission</span><strong>$500</strong></p>
+            <hr />
+            <p class="ccs-rev-label">Gross profit less commission</p>
+            <p class="ccs-rev">$3,000</p>
+          </article>
+          <article class="ccs-job">
+            <p class="ccs-job-kicker">Job B · HVAC installation</p>
+            <p class="ccs-rev-label">Total job revenue</p>
+            <p class="ccs-rev">$10,000</p>
+            <hr />
+            <p class="ccs-kv"><span>Job cost</span><strong>$4,500</strong></p>
+            <p class="ccs-kv"><span>Gross profit</span><strong>$5,500</strong></p>
+            <div class="ccs-margin is-b">
+              <p class="ccs-margin-top"><span>Gross profit margin</span><strong>55%</strong></p>
+              <span class="ccs-track" aria-hidden="true"><span style="width:55%;background:#1f8a4c"></span></span>
+            </div>
+            <p class="ccs-kv"><span>Commission rate</span><strong class="is-b">11%</strong></p>
+            <p class="ccs-kv"><span>Technician commission</span><strong>$1,100</strong></p>
+            <hr />
+            <p class="ccs-rev-label">Gross profit less commission</p>
+            <p class="ccs-rev">$4,400</p>
+          </article>
+        </div>
+        <div class="ccs-outcome">
+          <div class="ccs-stats">
+            <div>
+              <p class="ccs-stat-num">+$600</p>
+              <p class="ccs-stat-label">Additional technician earnings</p>
+            </div>
+            <div>
+              <p class="ccs-stat-num">+$1,400</p>
+              <p class="ccs-stat-label">Additional gross profit retained after commission</p>
+            </div>
+          </div>
+          <hr />
+          <p class="ccs-align-title">Better incentives. Better alignment.</p>
+          <p class="ccs-align-sub">Reward technicians for profitable work while aligning compensation with your business goals.</p>
+        </div>
+        <p class="prod-footnote ccs-foot">Illustrative job comparison using commission tiers from the Wink demo. Excludes other overhead and operating expenses.</p>
+      </div>
+    </section>
+
+    <section class="prod-plan ccs-flex" data-ccs-tabs aria-labelledby="ccs-flex-title">
+      <div class="prod-wrap prod-plan-grid">
+        <div>
+          <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>Flexible by design</p>
+          <h2 id="ccs-flex-title">One engine.<br />Multiple ways to compensate.</h2>
+          <p class="prod-lead">From simple percentage-based commissions to complex performance incentives, CAE brings your compensation rules into one organized platform.</p>
+          <div class="prod-plan-tabs" role="tablist" aria-label="Commission structure examples" aria-orientation="vertical">
+            <button class="prod-plan-tab ccs-tab on" type="button" role="tab" id="ccs-tab-margin" aria-selected="true" aria-controls="ccs-panel-margin">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 16v-3M12 16V8M16 16v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="ccs-tab-copy">
+                <span class="ccs-tab-title">Gross margin commissions</span>
+                <span class="ccs-tab-sub">Reward profitability, not just revenue.</span>
+              </span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab ccs-tab" type="button" role="tab" id="ccs-tab-revenue" aria-selected="false" aria-controls="ccs-panel-revenue">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 16l5-5 3 3 7-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 7h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="ccs-tab-copy">
+                <span class="ccs-tab-title">Revenue-based tiers</span>
+                <span class="ccs-tab-sub">Incentivize technicians to reach sales targets.</span>
+              </span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab ccs-tab" type="button" role="tab" id="ccs-tab-bonus" aria-selected="false" aria-controls="ccs-panel-bonus">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5h8v4.2a4 4 0 0 1-8 0V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 7H5.6A2.4 2.4 0 0 0 8 11.2M16 7h2.4A2.4 2.4 0 0 1 16 11.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13.2V16M9.2 19.5h5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="ccs-tab-copy">
+                <span class="ccs-tab-title">Performance bonuses</span>
+                <span class="ccs-tab-sub">Reward your team for reaching milestones.</span>
+              </span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab ccs-tab" type="button" role="tab" id="ccs-tab-sales" aria-selected="false" aria-controls="ccs-panel-sales">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18c.6-2.2 2.4-3.4 4.5-3.4s3.9 1.2 4.5 3.4M14 18c.3-1.5 1.4-2.4 2.6-2.4 1.1 0 2.1.8 2.5 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span class="ccs-tab-copy">
+                <span class="ccs-tab-title">Personal sales &amp; turnover</span>
+                <span class="ccs-tab-sub">Recognize different contributions to revenue.</span>
+              </span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab ccs-tab" type="button" role="tab" id="ccs-tab-payment" aria-selected="false" aria-controls="ccs-panel-payment">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6"/><circle cx="16.5" cy="14.5" r="1" fill="currentColor"/></svg>
+              <span class="ccs-tab-copy">
+                <span class="ccs-tab-title">Payment-based commissions</span>
+                <span class="ccs-tab-sub">Track when earned commissions become payable.</span>
+              </span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div>
+          <div class="ccs-frame">
+            <div class="ccs-card ccs-engine">
+              <div class="ccs-engine-head">
+                <p class="ccs-engine-kicker">CAE Commission Engine</p>
+                <span class="ccs-demo-pill">Demo data</span>
+              </div>
+              <hr />
+              <div role="tabpanel" id="ccs-panel-margin" aria-labelledby="ccs-tab-margin">
+                <h3>Gross Margin Sliding Scale</h3>
+                <MarginScale rows={slidingScale} />
+                <p class="ccs-note-green">Higher profitability can unlock higher commission rates.</p>
+              </div>
+              <div role="tabpanel" id="ccs-panel-revenue" aria-labelledby="ccs-tab-revenue" hidden>
+                <h3>Revenue-Based Commission Tiers</h3>
+                <MarginScale rows={revenueTiers} showPct={false} />
+                <p class="ccs-pane-note">Apply different compensation rules as revenue milestones are achieved.</p>
+              </div>
+              <div role="tabpanel" id="ccs-panel-bonus" aria-labelledby="ccs-tab-bonus" hidden>
+                <h3>Performance Bonuses</h3>
+                <div class="ccs-bonus">
+                  <p class="ccs-bonus-label">Included performance bonuses</p>
+                  <p class="ccs-big">$9,355.00</p>
+                  <p class="ccs-pill-green">Bonus unlocked (+1%)</p>
+                </div>
+                <p class="ccs-target-label">Collection target</p>
+                <p class="ccs-target-amt">$935,500 / $250,000</p>
+                <span class="ccs-track" aria-hidden="true"><span style="width:100%;background:#2f9d57"></span></span>
+                <p class="ccs-hit">Target achieved</p>
+              </div>
+              <div role="tabpanel" id="ccs-panel-sales" aria-labelledby="ccs-tab-sales" hidden>
+                <h3>Personal Sales &amp; Turnover</h3>
+                <p class="ccs-k">Total truck revenue</p>
+                <p class="ccs-big">$70,663.25</p>
+                <div class="ccs-split" aria-hidden="true"><span style="width:65.7%"></span><span style="width:34.3%"></span></div>
+                <div class="ccs-legend">
+                  <div class="ccs-legend-row">
+                    <span class="ccs-dot" style="background:#162e5a" aria-hidden="true"></span>
+                    <span class="ccs-legend-name">Personal sales <strong>$46,417.25</strong></span>
+                    <span class="ccs-legend-pct">65.7%</span>
+                  </div>
+                  <div class="ccs-legend-row">
+                    <span class="ccs-dot" style="background:#8eb6f5" aria-hidden="true"></span>
+                    <span class="ccs-legend-name">Turnover revenue <strong>$24,246.00</strong></span>
+                    <span class="ccs-legend-pct">34.3%</span>
+                  </div>
+                </div>
+              </div>
+              <div role="tabpanel" id="ccs-panel-payment" aria-labelledby="ccs-tab-payment" hidden>
+                <h3>Commission Payment Status</h3>
+                <div class="ccs-pay is-green">
+                  <p class="ccs-pay-label">PAYABLE COMMISSION</p>
+                  <p class="ccs-big">$104,550</p>
+                  <p class="ccs-pay-sub">37 completed and fully paid jobs</p>
+                </div>
+                <div class="ccs-pay is-yellow">
+                  <p class="ccs-pay-label">EARNED &amp; PENDING</p>
+                  <p class="ccs-big">$5,530</p>
+                  <p class="ccs-pay-sub">4 jobs awaiting full payment</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="ccs-hint">Select a feature to explore illustrative examples based on the Wink commission dashboards.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ccs-keep" aria-labelledby="ccs-keep-title">
+      <div class="prod-wrap ccs-keep-grid">
+        <div>
+          <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>Your business, without the disruption</p>
+          <h2 id="ccs-keep-title">Keep what works. <span class="ccs-accent">Automate what doesn't.</span></h2>
+          <p class="prod-lead">You've worked hard to develop a compensation structure that motivates your team and supports your business goals. You shouldn't have to start over just to simplify commission calculations.</p>
+          <p class="prod-lead">CAE is designed to work around your existing compensation rules, business processes and connected software.</p>
+          <p class="ccs-keep-line">Your team. Your decisions. Less manual work.</p>
+        </div>
+        <div class="ccs-frame ccs-flow">
+          <article class="ccs-card">
+            <h3>
+              <svg class="ccs-hicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="8" r="2.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="16" r="2.2" fill="#fff" stroke="currentColor" stroke-width="1.6"/></svg>
+              Your existing pay plan
+            </h3>
+            <ul class="ccs-checks">
+              {payPlan.map((item) => (
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="#2f9d57" stroke-width="1.6"/><path d="M6.1 10.2l2.5 2.5 5.3-5.6" stroke="#2f9d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+          <p class="ccs-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v12M6.5 12.5L12 18l5.5-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <div class="ccs-cae">
+            <p class="ccs-cae-mark">CAE</p>
+            <p>Commission Automation Engine</p>
+          </div>
+          <p class="ccs-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v12M6.5 12.5L12 18l5.5-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          <article class="ccs-card">
+            <h3>
+              <svg class="ccs-hicon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="4" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 4.5h6V7.2H9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.6 12.4l2.2 2.2 4.4-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Simplified commission process
+            </h3>
+            <ul class="ccs-checks">
+              {simplified.map((item) => (
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8.2" stroke="#2f9d57" stroke-width="1.6"/><path d="M6.1 10.2l2.5 2.5 5.3-5.6" stroke="#2f9d57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="prod-wrap">
+        <hr class="ccs-rule" />
+        <div class="ccs-points">
+          <article>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <h3>Keep your compensation strategy.</h3>
+            <p>Build automation around the pay rules that work for your business.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 8V3.8M16 8V3.8M6.8 8h10.4v4.2a5.2 5.2 0 0 1-10.4 0V8zM12 17.2V21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Keep your existing software.</h3>
+            <p>Connect compatible business systems through Wink technology.</p>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.4l7 2.6v6.1c0 4.1-2.7 6.6-7 8.2-4.3-1.6-7-4.1-7-8.2V6l7-2.6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.4 12.1l2.3 2.3 4.6-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Stay in control.</h3>
+            <p>Review commission calculations before preparing payroll.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="prod-book ccs-book" id="book" aria-labelledby="ccs-book-title">
+      <div class="prod-wrap prod-book-panel">
+        <div class="prod-book-copy">
+          <p class="prod-book-eyebrow"><span class="dot" aria-hidden="true"></span>Built around your pay rules</p>
+          <h2 id="ccs-book-title">Let's put your pay rules into action.</h2>
+          <p class="prod-book-lead">Bring your existing commission plan. We'll show you how CAE could simplify the calculations without losing what makes your compensation strategy work.</p>
+          <hr />
+          <p class="prod-book-sub">During your personalized demo:</p>
+          <ul class="prod-book-checks">
+            {demoChecks.map((item) => (
+              <li>
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p class="prod-book-small">30 minutes. Your business. Your commission rules.</p>
+        </div>
+        <div class="prod-book-card">
+          <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_custom_structures_book" title="Book a personalized CAE demo"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const root = document.querySelector('[data-ccs-tabs]');
+    if (root) {
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+      const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+      const show = (index) => {
+        if (!Number.isInteger(index) || index < 0 || index >= tabs.length) return;
+        tabs.forEach((tab, n) => {
+          const on = n === index;
+          tab.classList.toggle('on', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach((panel, n) => {
+          panel.hidden = n !== index;
+        });
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => show(i));
+        tab.addEventListener('keydown', (event) => {
+          const key = event.key;
+          let next = null;
+          if (key === 'ArrowDown' || key === 'ArrowRight') next = (i + 1) % tabs.length;
+          else if (key === 'ArrowUp' || key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          else if (key === 'Home') next = 0;
+          else if (key === 'End') next = tabs.length - 1;
+          if (next === null) return;
+          event.preventDefault();
+          show(next);
+          tabs[next].focus();
+        });
+      });
+    }
+  </script>
+</Base>

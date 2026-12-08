@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ProductsMenu from '../components/ProductsMenu.astro';
 import { BOOKING, SITE } from '../site';
 
 interface Props {
@@ -132,7 +133,9 @@ const schema = {
           <img src="/images/logo-header.webp" alt="Trade Technology Experts" width="220" height="70" />
         </a>
         <nav aria-label="Main">
-          {nav.map((item) => (
+          {nav.map((item) => item.href === '/products' ? (
+            <ProductsMenu menuId="header-products-menu" />
+          ) : (
             <a
               href={item.href}
               aria-current={item.href === '/'
@@ -167,6 +170,47 @@ const schema = {
         <p>&copy; {new Date().getFullYear()} {SITE.legalName}</p>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        var desktopQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 981px)');
+        var drops = document.querySelectorAll('[data-nav-drop]');
+        function sync(drop) {
+          var trigger = drop.querySelector('[data-nav-trigger]');
+          if (!trigger) return;
+          var open = true;
+          if (desktopQuery.matches) {
+            var hot = drop.matches(':hover') || drop.contains(document.activeElement);
+            open = hot && !drop.classList.contains('is-dismissed');
+          }
+          trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        drops.forEach(function (drop) {
+          var trigger = drop.querySelector('[data-nav-trigger]');
+          drop.addEventListener('mouseenter', function () {
+            drop.classList.remove('is-dismissed');
+            sync(drop);
+          });
+          drop.addEventListener('mouseleave', function () { sync(drop); });
+          drop.addEventListener('focusin', function (event) {
+            if (!trigger || event.target !== trigger) drop.classList.remove('is-dismissed');
+            sync(drop);
+          });
+          drop.addEventListener('focusout', function () {
+            window.setTimeout(function () { sync(drop); }, 0);
+          });
+          drop.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape' || !desktopQuery.matches) return;
+            drop.classList.add('is-dismissed');
+            if (trigger) trigger.focus();
+            sync(drop);
+          });
+        });
+        var syncAll = function () { drops.forEach(sync); };
+        if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', syncAll);
+        syncAll();
+      })();
+    </script>
 
     <!-- LeadConnector chat widget (copied from the live site) -->
     <script

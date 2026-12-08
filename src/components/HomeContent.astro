@@ -1,6 +1,7 @@
 ---
 // Homepage focused on CAE Commission Automation. /coaching still reuses this file
 // without the approved hero, so that page keeps the previous header and hero.
+import HomeNav from './HomeNav.astro';
 import { BOOKING } from '../site';
 
 interface Props {
@@ -32,19 +33,7 @@ const steps = [
 {approvedHero ? (
   <div class="home-top">
     <div class="home-navwrap">
-      <nav class="home-nav" aria-label="Main">
-        <a class="home-brand" href="/" aria-label="Trade Technology Experts home">
-          <img src="/images/logo-lockup.png" alt="Trade Technology Experts" width="154" height="54" />
-        </a>
-        <div class="home-links">
-          <a href="/products">Products</a>
-          <a href="/our-approach">Our Approach</a>
-          <a href="/growth-calculator">Growth Calculator</a>
-        </div>
-        <div class="home-nav-end">
-          <a class="home-nav-cta" href="#book">Book a Discovery Call <span aria-hidden="true">↗</span></a>
-        </div>
-      </nav>
+      <HomeNav ctaHref="#book" />
     </div>
     <section class="home-hero">
       <p class="home-eyebrow">Commission Automation Expert (CAE)<span>The Commission Solution for HVAC &amp; Plumbing</span></p>

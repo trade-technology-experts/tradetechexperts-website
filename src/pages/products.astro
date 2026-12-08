@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HomeNav from '../components/HomeNav.astro';
 import { BOOKING } from '../site';
 
 // The sample panel shows one illustrative state from the approved mockup.
@@ -15,19 +16,7 @@ import { BOOKING } from '../site';
 >
   <div class="prod">
     <div class="prod-navband">
-      <nav class="home-nav" aria-label="Main">
-        <a class="home-brand" href="/" aria-label="Trade Technology Experts home">
-          <img src="/images/logo-lockup.png" alt="Trade Technology Experts" width="154" height="54" />
-        </a>
-        <div class="home-links">
-          <a href="/products" aria-current="page">Products</a>
-          <a href="/our-approach">Our Approach</a>
-          <a href="/growth-calculator">Growth Calculator</a>
-        </div>
-        <div class="home-nav-end">
-          <a class="home-nav-cta" href="/#book">Book a Discovery Call <span aria-hidden="true">↗</span></a>
-        </div>
-      </nav>
+      <HomeNav />
     </div>
 
     <section class="prod-hero" aria-labelledby="prod-hero-title">

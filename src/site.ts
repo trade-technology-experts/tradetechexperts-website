@@ -22,3 +22,8 @@ export const BOOKING = {
   ninetyDay: 'https://api.ttexperts.com/widget/booking/gaq3swiX6RJXJwceEytg',
   ninetyDayLink: 'https://api.ttexperts.com/widget/bookings/90-day-planning-session',
 };
+
+/** Links under Products. Add an item here to show it in every Products menu. */
+export const PRODUCT_MENU = [
+  { href: '/products/custom-commission-structures', label: 'Custom Commission Structures' },
+];
