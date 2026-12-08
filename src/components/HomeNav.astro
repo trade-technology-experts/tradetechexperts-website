@@ -2,11 +2,10 @@
 import ProductsMenu from './ProductsMenu.astro';
 
 interface Props {
-  /** Homepage uses #book. Other pages use /#book. */
   ctaHref?: string;
 }
 
-const { ctaHref = '/#book' } = Astro.props;
+const { ctaHref = '/book-a-demo' } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
 const currentPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
 const here = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);

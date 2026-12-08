@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import ProductsMenu from '../components/ProductsMenu.astro';
-import { BOOKING, SITE } from '../site';
+import { SITE } from '../site';
 
 interface Props {
   title: string;
@@ -143,7 +143,7 @@ const schema = {
             >{item.label}</a>
           ))}
         </nav>
-        <a class="btn btn-light header-cta" href={BOOKING.discovery}>Book a Discovery Call</a>
+        <a class="btn btn-light header-cta" href="/book-a-demo">Book a Discovery Call</a>
       </div>
     </header>
     )}
