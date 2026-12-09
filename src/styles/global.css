@@ -665,7 +665,7 @@ p { margin: 0 0 1em; }
   color: #14243d;
   padding: 100px 44px 110px 72px;
   display: grid;
-  grid-template-columns: minmax(280px, 680px) minmax(280px, 1fr);
+  grid-template-columns: minmax(260px, 0.82fr) minmax(460px, 1.18fr);
   gap: 32px;
   align-items: center;
 }
@@ -709,7 +709,7 @@ p { margin: 0 0 1em; }
 }
 .int-panel {
   position: relative;
-  min-height: 620px;
+  min-height: 960px;
   border-radius: 48px;
   background-color: #f6f4f0;
   background-image: radial-gradient(rgba(176, 170, 160, 0.55) 1.1px, transparent 1.3px);
@@ -733,25 +733,34 @@ p { margin: 0 0 1em; }
   justify-content: center;
   box-shadow: 0 10px 28px rgba(40, 36, 30, 0.08), 0 1px 2px rgba(40, 36, 30, 0.04);
 }
-.chip img { display: block; width: auto; height: auto; max-width: 100%; }
+.chip img { display: block; width: auto; height: auto; max-width: 100%; object-fit: contain; }
 .chip.circle { border-radius: 50%; }
 .chip.pill { border-radius: 999px; }
 .chip.round { border-radius: 32px; }
-.chip-slack { left: 10%; top: 7%; width: 112px; height: 112px; }
-.chip-slack img { width: 58px; }
-.chip-st { right: 7%; top: 9%; height: 100px; padding: 0 30px; }
-.chip-st img { height: 42px; }
-.chip-hcp { left: 6%; top: 38%; height: 96px; padding: 0 26px; }
-.chip-hcp img { height: 36px; }
-.chip-wink { right: 8%; top: 36%; width: 156px; height: 140px; }
-.chip-wink img { width: 108px; }
-.chip-qb { left: 7%; bottom: 8%; height: 100px; padding: 0 26px; }
-.chip-qb img { height: 42px; }
-.chip-sm8 { right: 8%; bottom: 9%; height: 100px; padding: 0 28px; }
-.chip-sm8 img { height: 40px; }
+.chip-slack { left: 5%; top: 5%; width: 100px; height: 100px; }
+.chip-slack img { width: 52px; }
+.chip-excel { right: 38%; top: 4%; width: 104px; height: 104px; }
+.chip-excel img { width: 58px; }
+.chip-st { right: 4%; top: 5%; height: 86px; padding: 0 22px; }
+.chip-st img { height: 32px; }
+.chip-hcp { left: 4%; top: 24%; height: 82px; padding: 0 20px; }
+.chip-hcp img { height: 28px; }
+.chip-sheets { left: 46%; top: 23%; width: 112px; height: 100px; }
+.chip-sheets img { width: 68px; }
+.chip-wink { right: 4%; top: 22%; width: 132px; height: 118px; }
+.chip-wink img { width: 90px; }
+.chip-jobber { left: 7%; top: 46%; height: 82px; padding: 0 20px; }
+.chip-jobber img { height: 26px; }
+.chip-fieldedge { right: 5%; top: 48%; height: 82px; padding: 0 20px; }
+.chip-fieldedge img { height: 30px; }
+.chip-qb { left: 4%; top: 68%; height: 86px; padding: 0 20px; }
+.chip-qb img { height: 32px; }
+.chip-simpro { left: 40%; top: 70%; height: 96px; padding: 0 18px; }
+.chip-simpro img { height: 52px; }
+.chip-sm8 { right: 4%; top: 74%; height: 82px; padding: 0 18px; }
+.chip-sm8 img { height: 30px; }
 
-@media (max-width: 900px) {
-  .integ { grid-template-columns: 1fr; padding: 64px 20px 72px; }
+@media (max-width: 1200px) {
   .int-panel {
     min-height: 0;
     display: grid;
@@ -764,9 +773,16 @@ p { margin: 0 0 1em; }
   }
   .plus { display: none; }
   .chip { position: static; width: auto; height: auto; max-width: 100%; }
-  .chip-slack { width: 96px; height: 96px; }
-  .chip-wink { width: 132px; height: 120px; }
-  .chip-st, .chip-hcp, .chip-qb, .chip-sm8 { height: 72px; padding: 0 16px; }
+  .chip-slack, .chip-excel { width: 88px; height: 88px; }
+  .chip-wink, .chip-sheets { width: 112px; height: 100px; }
+  .chip-st, .chip-hcp, .chip-qb, .chip-sm8, .chip-jobber, .chip-fieldedge, .chip-simpro {
+    height: 72px; padding: 0 14px;
+  }
+  .chip img { max-width: 100%; height: auto; max-height: 40px; }
+  .chip.circle img, .chip.round img { max-height: 56px; }
+}
+@media (max-width: 900px) {
+  .integ { grid-template-columns: 1fr; padding: 64px 20px 72px; }
 }
 
 .ci {
