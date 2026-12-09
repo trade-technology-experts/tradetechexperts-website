@@ -1,0 +1,345 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeNav from '../components/HomeNav.astro';
+import { BOOKING } from '../site';
+
+// The sample panel shows one illustrative state from the approved mockup.
+// Gross-margin tier boundaries are not in the repo or the mockup, so the
+// sliders and payment choice are visual only and do not calculate new rates.
+---
+<Base
+  title="CAE Commission Automation | Trade Technology Experts"
+  description="CAE Commission Automation applies your compensation rules to job data so commission preparation takes less manual work."
+  hideHeader
+  loadDisplayFonts
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
+>
+  <div class="prod">
+    <div class="prod-navband">
+      <HomeNav />
+    </div>
+
+    <section class="prod-hero" aria-labelledby="prod-hero-title">
+      <div class="prod-wrap prod-hero-grid">
+        <div class="prod-hero-copy">
+          <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>Automated commission calculations</p>
+          <h1 id="prod-hero-title">Your Mondays deserve better <br class="prod-deskbr" />than spreadsheets.</h1>
+          <p class="prod-lead">Stop spending hours calculating commissions. CAE automatically applies your compensation rules to your job data, helping you prepare accurate commissions without the manual work.</p>
+          <a class="prod-btn" href="/book-a-demo">See CAE in Action <span aria-hidden="true">→</span></a>
+          <p class="prod-note">30-minute personalized demo</p>
+        </div>
+        <article class="prod-analysis" aria-label="Commission analysis, illustrative demo data">
+          <h2><span class="prod-grid-icon" aria-hidden="true"></span>Commission Analysis</h2>
+          <div class="prod-payable">
+            <p class="prod-label">Payable commission</p>
+            <p class="prod-payable-amt">$104,550.00</p>
+            <p class="prod-payable-sub">37 completed and fully paid jobs</p>
+          </div>
+          <div class="prod-mini">
+            <div class="prod-pending">
+              <p>Pending commissions</p>
+              <strong>$5,530</strong>
+            </div>
+            <div class="prod-volume">
+              <p>Total sold volume</p>
+              <strong>$1,045,700</strong>
+            </div>
+          </div>
+          <p class="prod-complete"><span class="prod-complete-icon" aria-hidden="true"></span>Commission calculations complete</p>
+          <p class="prod-demo-label">Illustrative demo data</p>
+        </article>
+      </div>
+      <div class="prod-wrap">
+        <ul class="prod-trust">
+          <li><span class="prod-tick" aria-hidden="true"></span>Less manual work</li>
+          <li><span class="prod-tick" aria-hidden="true"></span>Keep your existing pay rules</li>
+          <li><span class="prod-tick" aria-hidden="true"></span>Greater payroll accuracy</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="prod-cost" aria-labelledby="prod-cost-title">
+      <div class="prod-wrap">
+        <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>The true cost of manual commissions</p>
+        <h2 id="prod-cost-title">Your spreadsheets could be costing you $46,000 a year.</h2>
+        <p class="prod-lead prod-cost-lead">For a growing HVAC or plumbing business, commission processing costs extend beyond payroll preparation. Between administrative labor, leadership time and potential overpayments, the expenses quickly add up.</p>
+        <div class="prod-cost-grid">
+          <article>
+            <p class="prod-cost-num">01</p>
+            <p class="prod-cost-stat">585 hrs</p>
+            <h3>Reclaim your team's time.</h3>
+            <p>Three employees spending 30 combined hours per pay cycle. A 75% reduction could return nearly 15 workweeks annually.</p>
+          </article>
+          <article>
+            <p class="prod-cost-num">02</p>
+            <p class="prod-cost-stat">$28,275</p>
+            <h3>Reduce administrative costs.</h3>
+            <p>Recover valuable labor capacity across two administrators and one business leader.</p>
+          </article>
+          <article>
+            <p class="prod-cost-num">03</p>
+            <p class="prod-cost-stat">$13.5K–$18K</p>
+            <h3>Reduce costly overpayments.</h3>
+            <p>A projected 90% reduction in assumed overpayments on $300K–$400K in annual commissions.</p>
+          </article>
+        </div>
+        <div class="prod-cost-bar">
+          <div>
+            <p class="prod-cost-kicker">Potential annual savings</p>
+            <p class="prod-cost-big">$42K–$46K</p>
+            <p>Administrative labor and potential overpayment reductions combined.</p>
+          </div>
+          <div>
+            <p class="prod-cost-kicker">Leadership time reclaimed</p>
+            <p class="prod-cost-big">195 hours</p>
+            <p>Nearly five full workweeks to focus on leading your team and growing your business.</p>
+          </div>
+        </div>
+        <article class="prod-cost-time">
+          <h3>Annual commission processing time</h3>
+          <div class="prod-cost-row"><span>Manual processing</span><strong>780 hours</strong></div>
+          <div class="prod-cost-track" aria-hidden="true"><span class="is-full"></span></div>
+          <div class="prod-cost-row"><span>With automation — projected</span><strong class="is-blue">195 hours</strong></div>
+          <div class="prod-cost-track" aria-hidden="true"><span class="is-short"></span></div>
+          <p class="prod-cost-cut">75% projected reduction</p>
+          <p class="prod-cost-reclaim">585 hours potentially reclaimed annually.</p>
+        </article>
+        <p class="prod-footnote">Illustrative annual projections based on assumed processing costs, a 75% reduction in labor hours and a 90% reduction in overpayments. Actual results vary. CAE costs excluded.</p>
+      </div>
+    </section>
+
+    <section class="prod-auto" aria-labelledby="prod-auto-title">
+      <div class="prod-wrap prod-auto-grid">
+        <div>
+          <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>Automation in action</p>
+          <h2 id="prod-auto-title">Let CAE do the math.</h2>
+          <p class="prod-lead">From individual job invoices to complex commission tiers, CAE turns your business data into organized commission calculations based on your compensation rules.</p>
+          <ul class="prod-points">
+            <li><span class="prod-tick" aria-hidden="true"></span>Calculate commissions from job and invoice data.</li>
+            <li><span class="prod-tick" aria-hidden="true"></span>Apply your established commission rates and tiers.</li>
+            <li><span class="prod-tick" aria-hidden="true"></span>Account for payment status and qualifying bonuses.</li>
+            <li><span class="prod-tick" aria-hidden="true"></span>Review detailed calculations before payroll.</li>
+          </ul>
+          <a class="prod-textlink" href="#sample-calculation">See CAE in action <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="prod-job">
+          <article class="prod-job-card">
+            <h3><span class="prod-doc" aria-hidden="true"></span>Completed HVAC installation</h3>
+            <dl>
+              <div><dt>Job revenue</dt><dd>$12,000</dd></div>
+              <div><dt>Job cost</dt><dd>$6,000</dd></div>
+              <div><dt>Gross profit</dt><dd>$6,000</dd></div>
+              <div><dt>Gross margin</dt><dd>50%</dd></div>
+              <div><dt>Payment status</dt><dd>Paid in full</dd></div>
+            </dl>
+          </article>
+          <p class="prod-applies"><span aria-hidden="true"></span>CAE applies your pay rules</p>
+          <article class="prod-result">
+            <div class="prod-result-top">
+              <h3>Calculated commission</h3>
+              <span class="prod-badge">Payable</span>
+            </div>
+            <p class="prod-rate">Commission rate: 9%</p>
+            <p class="prod-earned">$1,080.00</p>
+            <p class="prod-math">$12,000 × 9% commission rate</p>
+          </article>
+          <p class="prod-footnote">Illustrative job using the commission tier structure from the Wink demo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="prod-sample" id="sample-calculation" aria-labelledby="prod-sample-title">
+      <div class="prod-wrap">
+        <p class="prod-kicker prod-kicker-center">Try a sample calculation</p>
+        <h2 id="prod-sample-title">See the commission engine at work.</h2>
+        <p class="prod-sample-sub">Adjust the job details and watch CAE's example calculation update.</p>
+        <div class="prod-sample-grid">
+          <div class="prod-controls">
+            <div class="prod-control">
+              <div class="prod-control-top"><span>Job revenue</span><strong>$12,000.00</strong></div>
+              <div class="prod-range" aria-hidden="true"><span style="left: 29%"></span></div>
+            </div>
+            <div class="prod-control">
+              <div class="prod-control-top"><span>Job cost</span><strong>$6,000.00</strong></div>
+              <div class="prod-range" aria-hidden="true"><span style="left: 50%"></span></div>
+            </div>
+            <fieldset>
+              <legend>Customer payment status</legend>
+              <p class="prod-radio on"><span aria-hidden="true"></span>Paid in full</p>
+              <p class="prod-radio"><span aria-hidden="true"></span>Awaiting payment</p>
+            </fieldset>
+          </div>
+          <div class="prod-engine">
+            <p class="prod-engine-kicker">Commission calculation</p>
+            <p class="prod-engine-row"><span>Gross profit margin</span><strong>50.0%</strong></p>
+            <p class="prod-engine-row"><span>Commission rate</span><strong>9%</strong></p>
+            <hr />
+            <p class="prod-engine-kicker">Earned commission</p>
+            <p class="prod-engine-amt">$1,080.00</p>
+            <p class="prod-ready">Ready for payroll review</p>
+            <p class="prod-payable-line">Payable commission: $1,080.00</p>
+          </div>
+        </div>
+        <p class="prod-footnote">Illustrative calculation based on the demo's gross margin commission tiers. Actual compensation rules vary by business; tier boundaries should be confirmed with Tim.</p>
+      </div>
+    </section>
+
+    <section class="prod-payday" aria-labelledby="prod-payday-title">
+      <div class="prod-wrap">
+        <p class="prod-kicker prod-kicker-center"><span class="prod-dot" aria-hidden="true"></span>More than commission automation</p>
+        <h2 id="prod-payday-title">Make payday better.<br />Make business easier.</h2>
+        <p class="prod-payday-sub">Give your office team fewer calculations to manage, your technicians more clarity, and your business more room to grow.</p>
+        <div class="prod-people">
+          <article>
+            <img src="/images/products-office.png" alt="Office employee working at a computer" width="292" height="222" />
+            <p class="prod-pill">For your office</p>
+            <h3>Take back your workday.</h3>
+            <p>Spend less time reviewing invoices, updating formulas and reconciling commission spreadsheets.</p>
+            <p class="prod-closer">Focus on work that moves your business forward.</p>
+          </article>
+          <article>
+            <img src="/images/products-owner.png" alt="Business owner reviewing a cash flow chart" width="293" height="222" />
+            <p class="prod-pill">For business owners</p>
+            <h3>Protect your bottom line.</h3>
+            <p>Apply consistent commission rules, account for customer payments and reduce the risk of costly calculation errors.</p>
+            <p class="prod-closer">Know what you're paying and why.</p>
+          </article>
+          <article>
+            <img src="/images/products-techs.png" alt="Two technicians standing in front of a service van" width="292" height="222" />
+            <p class="prod-pill">For your technicians</p>
+            <h3>Build trust with every paycheck.</h3>
+            <p>Clear commission breakdowns help your team understand how their earnings are calculated and reduce confusion around compensation.</p>
+            <p class="prod-closer">Reward hard work with greater transparency.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="value prod-value" aria-labelledby="prod-value-title">
+      <p class="value-eyebrow"><span class="dot" aria-hidden="true"></span>The real value of commission automation</p>
+      <h2 id="prod-value-title">What would you do with <span>$46,000 and 585 hours</span> back?</h2>
+      <p class="value-lead">Manual commission calculations can cost your business more than you realize. Reclaim valuable time, reduce costly errors and reinvest in what matters most — your people and your growth.</p>
+      <div class="value-stats">
+        <div>
+          <p class="value-num">$42K–$46K</p>
+          <p class="value-name">Potential annual savings</p>
+          <p class="value-note">Reduced administrative costs and commission overpayments.</p>
+        </div>
+        <div>
+          <p class="value-num">585 hrs</p>
+          <p class="value-name">Time back every year</p>
+          <p class="value-note">Nearly 15 full workweeks reclaimed across your team.</p>
+        </div>
+        <div>
+          <p class="value-num">195 hrs</p>
+          <p class="value-name">Leadership time back</p>
+          <p class="value-note">More time to lead, strategize and grow your business.</p>
+        </div>
+      </div>
+      <article class="value-card">
+        <h3>Less time behind a spreadsheet.</h3>
+        <div class="value-row">
+          <span>Manual commission processing</span>
+          <strong>780 hrs/year</strong>
+        </div>
+        <div class="value-track" aria-hidden="true"><span class="is-full"></span></div>
+        <div class="value-row">
+          <span>With automation — projected</span>
+          <strong class="is-blue">195 hrs/year</strong>
+        </div>
+        <div class="value-track" aria-hidden="true"><span class="is-short"></span></div>
+        <p class="value-pills"><span>75% projected reduction</span> 585 hours reclaimed</p>
+      </article>
+      <p class="prod-value-ask">What could automation save your business?</p>
+      <a class="prod-value-btn" href="/growth-calculator">Calculate Your Potential Savings <span aria-hidden="true">→</span></a>
+      <p class="value-foot">Illustrative projections based on a three-person team, 26 annual pay cycles and assumed reductions in processing time and overpayments. Actual results vary. CAE costs excluded.</p>
+    </section>
+
+    <section class="prod-plan" id="plan" aria-labelledby="prod-plan-title">
+      <div class="prod-wrap prod-plan-grid">
+        <div>
+          <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>Built around your business</p>
+          <h2 id="prod-plan-title">Keep your commission plan.<br />Lose the spreadsheets.</h2>
+          <p class="prod-lead">You shouldn't have to change how you compensate your team just to automate commissions. CAE is designed around the pay rules that make sense for your business.</p>
+          <div class="prod-plan-tabs" role="tablist" aria-label="Commission plan examples">
+            <button class="prod-plan-tab on" type="button" role="tab" aria-selected="true" data-dash="margin">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5M4 19h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 15l3.2-3.4 2.4 2.2L18 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Gross margin-based commissions</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="revenue">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span>Revenue-based commission tiers</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="bonus">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.6"/><path d="M7 10h10v4.2a5 5 0 0 1-10 0V10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 14.2V17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Performance bonuses</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="payment">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Customer payment requirements</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="prod-plan-tab" type="button" role="tab" aria-selected="false" data-dash="truck">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="10" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 18c.6-2.2 2.4-3.4 4.5-3.4s3.9 1.2 4.5 3.4M14 18c.3-1.5 1.4-2.4 2.6-2.4 1.1 0 2.1.8 2.5 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Personal sales and turnover revenue</span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="prod-plan-stage" role="tabpanel">
+          <img class="on" data-dash="margin" src="/images/products-plan-margin.png" alt="Gross Margin Commission Scale, illustrative example" width="479" height="691" />
+          <img data-dash="revenue" src="/images/products-plan-revenue.png" alt="Technician Revenue Tiers, illustrative example" width="479" height="691" />
+          <img data-dash="bonus" src="/images/products-plan-bonus.png" alt="Performance Bonuses, illustrative example, $9,355 included and $935,500 collected" width="479" height="691" />
+          <img data-dash="payment" src="/images/products-plan-payment.png" alt="Commission Payment Status, illustrative example" width="479" height="691" />
+          <img data-dash="truck" src="/images/products-plan-truck.png" alt="Truck Revenue Breakdown, sample figures from the HVAC service dashboard" width="479" height="691" />
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const plan = document.querySelector('.prod-plan');
+    if (plan) {
+      const tabs = [...plan.querySelectorAll('.prod-plan-tab')];
+      const imgs = [...plan.querySelectorAll('.prod-plan-stage img')];
+      const show = (i) => {
+        if (!Number.isInteger(i) || i < 0 || i >= tabs.length) return;
+        tabs.forEach((tab, n) => {
+          const on = n === i;
+          tab.classList.toggle('on', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        const dash = tabs[i].dataset.dash || '';
+        imgs.forEach((img) => img.classList.toggle('on', dash !== '' && img.dataset.dash === dash));
+      };
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+      const requested = new URLSearchParams(location.search).get('plan');
+      if (requested !== null) show(Number(requested));
+    }
+  </script>
+  <div class="prod">
+    <section class="prod-book" id="book" aria-labelledby="prod-book-title">
+      <div class="prod-wrap prod-book-panel">
+        <div class="prod-book-copy">
+          <p class="prod-book-eyebrow"><span class="dot" aria-hidden="true"></span>Your time is worth more</p>
+          <h2 id="prod-book-title">Let's put your commission structure to work.</h2>
+          <p class="prod-book-lead">You've seen what manual commissions could be costing your business. Now let's explore what automation could do for yours.</p>
+          <hr />
+          <p class="prod-book-sub">In your 30-minute demo, we'll:</p>
+          <ul class="prod-book-checks">
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Review your current commission process.</li>
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Explore your existing pay rules and compensation structure.</li>
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Show you how CAE calculates commissions.</li>
+            <li><svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Identify opportunities to save time and reduce errors.</li>
+          </ul>
+          <p class="prod-book-small">Personalized to your business. Practical solutions. No obligation.</p>
+        </div>
+        <div class="prod-book-card">
+          <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_products_book" title="Book a CAE product demo"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

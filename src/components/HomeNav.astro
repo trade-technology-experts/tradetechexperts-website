@@ -1,0 +1,24 @@
+---
+import ProductsMenu from './ProductsMenu.astro';
+
+interface Props {
+  ctaHref?: string;
+}
+
+const { ctaHref = '/book-a-demo' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+const currentPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+const here = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
+---
+<nav class="home-nav" aria-label="Main">
+  <a class="home-brand" href="/" aria-label="Trade Technology Experts home">
+    <img src="/images/logo-header-2026.webp" alt="Trade Technology Experts" width="129" height="54" />
+  </a>
+  <div class="home-links">
+    <ProductsMenu menuId="home-products-menu" />
+    <a href="/growth-calculator" aria-current={here('/growth-calculator') ? 'page' : undefined}>Growth Calculator</a>
+  </div>
+  <div class="home-nav-end">
+    <a class="home-nav-cta" href={ctaHref}>Book a Discovery Call <span aria-hidden="true">↗</span></a>
+  </div>
+</nav>

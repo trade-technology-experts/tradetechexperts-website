@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import AssessmentPage from '../components/AssessmentPage.astro';
+---
+<Base
+  title="Business Growth Assessment | Trade Technology Experts"
+  description="A short 2–3 minute Business Growth Assessment that helps us tailor your complimentary strategy session with Trade Technology Experts."
+  embedScripts={['https://link.msgsndr.com/js/form_embed.js']}
+>
+  <AssessmentPage
+    heading="Help Us Prepare for Your Strategy Session"
+    intro={[
+      'Thank you for scheduling your complimentary strategy session with Trade Technology Experts.',
+      'This short Business Growth Assessment takes about 2–3 minutes and helps us tailor your consultation to your business.',
+    ]}
+    formHeading="Business Growth Assessment"
+    surveyId="lDv2W1XS4UuSTHx3Itex"
+  />
+</Base>

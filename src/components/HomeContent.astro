@@ -1,0 +1,343 @@
+---
+// Homepage focused on CAE Commission Automation. /coaching still reuses this file
+// without the approved hero, so that page keeps the previous header and hero.
+import HomeNav from './HomeNav.astro';
+import { BOOKING } from '../site';
+
+interface Props {
+  approvedHero?: boolean;
+}
+const { approvedHero = false } = Astro.props;
+
+const features = [
+  {
+    title: 'Direct API integration',
+    text: 'We connect directly to your field service software via API for real-time, accurate data.',
+  },
+  {
+    title: 'A dashboard your office can review',
+    text: 'We pull live data and present it in your custom dashboard for review and adjustments.',
+  },
+  {
+    title: 'Statements after you approve them',
+    text: 'Once finalized, we send commission statements with weekly, monthly, and yearly historical data.',
+  },
+];
+
+const steps = [
+  { title: 'Talk it through', text: 'We learn your commission rules, your software, and where payroll week gets stuck.' },
+  { title: 'Map and build', text: 'We connect the software you already pay for and build the calculation around your plan.' },
+  { title: 'Review, pay and improve', text: 'Your office reviews the exceptions, then the amounts are ready for payroll.' },
+];
+---
+{approvedHero ? (
+  <div class="home-top">
+    <div class="home-navwrap">
+      <HomeNav />
+    </div>
+    <section class="home-hero">
+      <p class="home-eyebrow">Commission Automation Expert (CAE)<span>The Commission Solution for HVAC &amp; Plumbing</span></p>
+      <h1>Pay your techs,<br />not your spreadsheets.</h1>
+      <p class="sub">Your techs work hard. Paying them shouldn't be hard work. Automate your commissions, simplify payday, and leave the spreadsheets behind.</p>
+      <a class="home-hero-btn" href="/products">See CAE in Action <span aria-hidden="true">→</span></a>
+      <div class="home-shot">
+        <img src="/images/cae-commission-analysis.png" alt="CAE Commission Analysis, demo data" width="1600" height="900" />
+      </div>
+    </section>
+  </div>
+  <section class="paydays">
+    <p class="paydays-eyebrow">Smarter commissions. Simpler paydays.</p>
+    <h2>From completed jobs<br />to confident paydays.</h2>
+    <p class="paydays-sub">See what's earned, what's pending, and what's ready to pay — without spending hours doing the math.</p>
+    <div class="paydays-cards">
+      <article>
+        <img src="/images/card-math.png" alt="Payable commission and earned and pending amounts" width="483" height="442" />
+        <h3>Let CAE do the math.</h3>
+        <p>Automate commission calculations using your job data and compensation rules. No more complicated formulas or manual spreadsheets.</p>
+      </article>
+      <article>
+        <img src="/images/card-tiers.png" alt="Commission tiers from 5% to 13%" width="483" height="442" />
+        <h3>Your business. Your pay rules.</h3>
+        <p>Manage tiered commissions, gross margin thresholds and performance bonuses that align with your business goals.</p>
+      </article>
+      <article>
+        <img src="/images/card-statement.png" alt="Commission statement statuses" width="483" height="442" />
+        <h3>Know where every dollar goes.</h3>
+        <p>Get a clear breakdown of commission earnings and payment statuses, so you can prepare payroll with confidence.</p>
+      </article>
+    </div>
+  </section>
+  <section class="value" aria-labelledby="value-title">
+    <p class="value-eyebrow"><span class="dot" aria-hidden="true"></span>The real value of commission automation</p>
+    <h2 id="value-title">What would you do with <span>$46,000 and 585 hours</span> back?</h2>
+    <p class="value-lead">Manual commission calculations can cost your business more than you realize. Reclaim valuable time, reduce costly errors and reinvest in what matters most — your people and your growth.</p>
+    <div class="value-stats">
+      <div>
+        <p class="value-num">$42K–$46K</p>
+        <p class="value-name">Potential annual savings</p>
+        <p class="value-note">Reduced administrative costs and commission overpayments.</p>
+      </div>
+      <div>
+        <p class="value-num">585 hrs</p>
+        <p class="value-name">Time back every year</p>
+        <p class="value-note">Nearly 15 full workweeks reclaimed across your team.</p>
+      </div>
+      <div>
+        <p class="value-num">195 hrs</p>
+        <p class="value-name">Leadership time back</p>
+        <p class="value-note">More time to lead, strategize and grow your business.</p>
+      </div>
+    </div>
+    <article class="value-card">
+      <h3>Less time behind a spreadsheet.</h3>
+      <div class="value-row">
+        <span>Manual commission processing</span>
+        <strong>780 hrs/year</strong>
+      </div>
+      <div class="value-track" aria-hidden="true"><span class="is-full"></span></div>
+      <div class="value-row">
+        <span>With automation — projected</span>
+        <strong class="is-blue">195 hrs/year</strong>
+      </div>
+      <div class="value-track" aria-hidden="true"><span class="is-short"></span></div>
+      <p class="value-pills"><span>75% projected reduction</span> 585 hours reclaimed</p>
+    </article>
+    <p class="value-foot">Illustrative projections based on a three-person team, 26 annual pay cycles and assumed reductions in processing time and overpayments. Actual results vary. CAE costs excluded.</p>
+  </section>
+  <section class="integ" id="integrations">
+    <div class="int-copy">
+      <p class="int-eyebrow"><span class="dot" aria-hidden="true"></span>Integrations</p>
+      <h2>Keep your<br />software.<br />Leave the<br />spreadsheets behind.</h2>
+      <p class="int-desc">Connect the tools your business already relies on. CAE brings your job, sales and invoice data together through Wink to simplify commission calculations without disrupting your existing workflow.</p>
+    </div>
+    <div class="int-panel">
+      <span class="plus" style="left:46%;top:8%" aria-hidden="true">+</span>
+      <span class="plus" style="left:8%;top:28%" aria-hidden="true">+</span>
+      <span class="plus" style="left:90%;top:30%" aria-hidden="true">+</span>
+      <span class="plus" style="left:48%;top:52%" aria-hidden="true">+</span>
+      <span class="plus" style="left:12%;top:68%" aria-hidden="true">+</span>
+      <span class="plus" style="left:88%;top:70%" aria-hidden="true">+</span>
+      <span class="plus" style="left:50%;top:90%" aria-hidden="true">+</span>
+      <div class="chip pill chip-st"><img src="/images/lg-servicetitan.png" alt="ServiceTitan" /></div>
+      <div class="chip pill chip-hcp"><img src="/images/lg-housecall.png" alt="Housecall Pro" /></div>
+      <div class="chip pill chip-jobber"><img src="/images/lg-jobber.png" alt="Jobber" /></div>
+      <div class="chip pill chip-fieldedge"><img src="/images/lg-fieldedge.png" alt="FieldEdge" /></div>
+      <div class="chip pill chip-simpro"><img src="/images/lg-simpro.png" alt="Simpro" /></div>
+      <div class="chip pill chip-sm8"><img src="/images/lg-servicem8.png" alt="ServiceM8" /></div>
+      <div class="chip pill chip-qb"><img src="/images/lg-quickbooks.png" alt="QuickBooks" /></div>
+      <div class="chip circle chip-excel"><img src="/images/lg-excel.png" alt="Microsoft Excel" /></div>
+      <div class="chip round chip-sheets"><img src="/images/lg-google-sheets.png" alt="Google Sheets" /></div>
+      <div class="chip round chip-wink"><img src="/images/lg-wink.png" alt="Wink Toolbox" /></div>
+      <div class="chip circle chip-slack"><img src="/images/lg-slack.png" alt="Slack" /></div>
+    </div>
+  </section>
+  <section class="ci" id="commission-intelligence">
+    <p class="ci-eyebrow"><span class="dot" aria-hidden="true"></span>Commission intelligence</p>
+    <h2>Know your numbers.<br />Own your payday.</h2>
+    <p class="ci-desc">From earned commissions to pending payments and performance bonuses, see the numbers that matter without digging through spreadsheets.</p>
+    <div class="ci-tabs" role="tablist" aria-label="Commission intelligence">
+      <button class="ci-tab on" type="button" role="tab" aria-selected="true" data-i="0">Payable commissions</button>
+      <button class="ci-tab" type="button" role="tab" aria-selected="false" data-i="1">Pending payments</button>
+      <button class="ci-tab" type="button" role="tab" aria-selected="false" data-i="2">Performance bonuses</button>
+      <button class="ci-tab" type="button" role="tab" aria-selected="false" data-i="3">Gross margins</button>
+    </div>
+    <div class="ci-stage">
+      <img class="on" src="/images/dash-payable.png" alt="Payable commissions, demo dataset" width="1102" height="526" />
+      <img src="/images/dash-pending.png" alt="Pending payments, demo dataset" width="1102" height="565" />
+      <img src="/images/dash-bonus.png" alt="Performance bonuses, demo dataset" width="1102" height="589" />
+      <img src="/images/dash-margin.png" alt="Gross margins, demo dataset" width="1102" height="838" />
+    </div>
+  </section>
+  <script>
+    const root = document.querySelector('.ci');
+    if (root) {
+      const tabs = [...root.querySelectorAll('.ci-tab')];
+      const imgs = [...root.querySelectorAll('.ci-stage img')];
+      const show = (i) => {
+        tabs.forEach((tab, n) => {
+          const on = n === i;
+          tab.classList.toggle('on', on);
+          tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        imgs.forEach((img, n) => img.classList.toggle('on', n === i));
+      };
+      tabs.forEach((tab) => tab.addEventListener('click', () => show(Number(tab.dataset.i))));
+      const requested = new URLSearchParams(location.search).get('tab');
+      if (requested !== null) show(Number(requested));
+    }
+    </script>
+  <section class="why">
+    <div class="why-top">
+      <div class="why-copy">
+        <p class="why-eyebrow">Why we built CAE<span class="why-line" aria-hidden="true"></span></p>
+        <h2>Built from experience.<br />Designed to make a difference.</h2>
+        <p>We know what it takes to build, operate and scale a successful home service business — because we've done it ourselves.</p>
+        <p>Dan James founded Black Diamond Experts in 2009. Timothy Wood brings 17 years of home service experience, with executive leadership in operations and finance.</p>
+        <p>We built CAE to simplify complex commissions, reduce administrative work and give business owners more time to focus on growth.</p>
+        <p class="why-closer">Better technology. Stronger teams. Smarter businesses.</p>
+      </div>
+      <div class="why-people">
+        <figure>
+          <img src="/images/why-dan.png" alt="Daniel James" width="373" height="547" />
+          <figcaption>
+            <span class="why-name">Daniel James</span>
+            <span class="why-role">Founder &amp; CEO</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="/images/why-tim.png" alt="Timothy Wood" width="417" height="557" />
+          <figcaption>
+            <span class="why-name">Timothy Wood</span>
+            <span class="why-role">Operations &amp; Finance</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="why-rule"></div>
+    <div class="why-stats">
+      <div>
+        <p class="why-big">42 years</p>
+        <p class="why-lbl">Combined in the HVAC<br />and Plumbing Trade</p>
+      </div>
+      <div>
+        <p class="why-big">7x</p>
+        <p class="why-lbl">Best of State awards earned by<br />Black Diamond Experts</p>
+      </div>
+    </div>
+  </section>
+  <section class="demo" id="book">
+    <div class="demo-top">
+      <p class="demo-eyebrow"><span class="dot" aria-hidden="true"></span>Let's talk commissions</p>
+      <h2>Your next payday<br />just got easier.</h2>
+      <p class="demo-desc">Discover how CAE can simplify commissions for your HVAC or plumbing business. Schedule a personalized 30-minute demo with our team.</p>
+      <ul class="demo-checks">
+        <li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Review your existing commission structure</li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>See CAE in action</li>
+        <li><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Discover opportunities to save time and simplify payday</li>
+      </ul>
+    </div>
+    <div class="demo-card">
+      <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_home_book" title="Book a free discovery call"></iframe>
+    </div>
+  </section>
+) : (
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">CAE Commission Automation</p>
+        <h1>Payroll week shouldn’t depend on one person and a spreadsheet.</h1>
+        <p>Trade Technology Experts automates technician commissions and payroll prep for HVAC, plumbing and electrical companies, using the software you already pay for.</p>
+        <a class="btn btn-light" href="/book-a-demo">Book a Free Discovery Call</a>
+      </div>
+      <div class="shot tall" role="img" aria-label="Screenshot needed: CAE Commission Automation">
+        [SCREENSHOT NEEDED]
+        <span>CAE Commission Automation</span>
+      </div>
+    </div>
+  </section>
+)}
+
+{!approvedHero && (
+<section class="section">
+  <div class="container">
+    <div class="section-intro">
+      <h2>The week still runs through one spreadsheet.</h2>
+      <p class="lead">Someone exports the jobs, pastes them into a spreadsheet, and matches spiffs, splits, memberships and callbacks by hand. The rules live in one person’s head. That is not the office manager’s fault. The process was never built to keep up as you add techs.</p>
+    </div>
+    <div class="feature-list">
+      {features.map((feature) => (
+        <article>
+          <div>
+            <h3>{feature.title}</h3>
+            <p>{feature.text}</p>
+          </div>
+          <div class="shot" role="img" aria-label={`Screenshot needed: ${feature.title}`}>
+            [SCREENSHOT NEEDED]
+            <span>{feature.title}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="products">
+  <div class="container">
+    <div class="section-intro">
+      <p class="eyebrow">Products</p>
+      <h2>CAE Commission Automation</h2>
+      <p class="lead">We build custom commission and payroll automation that connects to your field service software, cuts the manual work, and gives your team a clear view of their pay.</p>
+    </div>
+    <article class="tile">
+      <h3>CAE Commission Automation</h3>
+      <p>Reduce payroll processing time by up to 80%. The same system behind the commission assessment you can book today.</p>
+      <p class="needed">[PRODUCT DETAILS NEEDED]</p>
+      <p><a href="/products">See the product</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-intro">
+      <p class="eyebrow">Use case</p>
+      <h2>Automate technician commissions and payroll</h2>
+      <p class="lead">What changes for the owner, the office, and the techs when payroll week is no longer a spreadsheet.</p>
+    </div>
+    <p><a class="btn" href="/use-cases/automate-technician-commissions-payroll">Read the use case</a></p>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-intro">
+      <h2>Three steps. No mystery.</h2>
+    </div>
+    <ol class="steps">
+      {steps.map((step, i) => (
+        <li>
+          <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container center">
+    <h2>Runs on the software you already have.</h2>
+    <p class="lead">ServiceTitan, Housecall Pro, Jobber, ServiceM8 or QuickBooks.</p>
+    <div class="logos">
+      <img src="/images/logo-servicetitan.webp" alt="ServiceTitan" />
+      <img src="/images/logo-housecall.webp" alt="Housecall Pro" />
+      <img src="/images/logo-servicem8.webp" alt="ServiceM8" />
+      <img src="/images/logo-quickbooks.webp" alt="QuickBooks" />
+      <img src="/images/logo-jobber.webp" alt="Jobber" />
+      <img src="/images/logo-fieldedge.webp" alt="FieldEdge" />
+      <img src="/images/logo-simpro.webp" alt="Simpro" />
+      <img src="/images/logo-excel.webp" alt="Microsoft Excel" />
+      <img src="/images/logo-google-sheets.webp" alt="Google Sheets" />
+    </div>
+    <p class="needed">[RESULTS NEEDED] Real client results go here. None are published yet.</p>
+  </div>
+</section>
+
+<section class="closing" id="book">
+  <div class="container book-grid">
+    <div>
+      <h2>Payroll week won’t change until the process does.</h2>
+      <p>Book a free discovery call. We’ll talk through your commission rules and whether CAE Commission Automation is the right fit.</p>
+      <ul class="checklist">
+        <li>Discuss your biggest bottlenecks and goals</li>
+        <li>Identify practical opportunities for improvement</li>
+        <li>Determine whether Trade Technology Experts is the right fit</li>
+      </ul>
+    </div>
+    <div class="embed">
+      <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_1784657388525" title="Book a free discovery call"></iframe>
+    </div>
+  </div>
+</section>
+)}

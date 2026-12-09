@@ -1,0 +1,31 @@
+---
+import { PRODUCT_MENU } from '../site';
+
+interface Props {
+  menuId?: string;
+}
+
+const { menuId = 'products-menu' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
+const currentPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+const onProducts = currentPath === '/products';
+const inProducts = onProducts || currentPath.startsWith('/products/');
+---
+<div class="nav-drop" data-nav-drop>
+  <a
+    href="/products"
+    data-nav-trigger
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls={menuId}
+    aria-current={onProducts ? 'page' : undefined}
+    class:list={[{ 'is-section': inProducts && !onProducts }]}
+  >Products</a>
+  <ul class="nav-drop-menu" id={menuId}>
+    {PRODUCT_MENU.map((item) => (
+      <li>
+        <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+</div>

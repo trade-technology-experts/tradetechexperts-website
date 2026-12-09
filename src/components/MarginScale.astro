@@ -1,0 +1,24 @@
+---
+interface Row {
+  label: string;
+  pct: string;
+  width: string;
+  color: string;
+}
+
+interface Props {
+  rows: Row[];
+  showPct?: boolean;
+}
+
+const { rows, showPct = true } = Astro.props;
+---
+<div class="ccs-scale">
+  {rows.map((row) => (
+    <div class:list={['ccs-scale-row', { 'is-bar-only': !showPct }]}>
+      <span class="ccs-scale-label">{row.label}</span>
+      <span class="ccs-track" aria-hidden="true"><span style={`width:${row.width};background:${row.color}`}></span></span>
+      {showPct && <span class="ccs-scale-pct">{row.pct}</span>}
+    </div>
+  ))}
+</div>

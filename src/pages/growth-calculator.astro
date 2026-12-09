@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import ClosingBand from '../components/ClosingBand.astro';
+---
+<Base
+  title="Home Service Growth Calculator | Trade Technology Experts"
+  description="Free calculator for HVAC, plumbing and electrical companies: see what a 5% better booking rate, closing rate and average ticket could add to revenue and gross profit."
+>
+  <section class="section" style="padding-top:2rem">
+    <div class="container">
+      <h1 class="visually-hidden">Home Service Growth Calculator</h1>
+      <!--
+        The calculator is a self-contained HTML/JavaScript tool (public/tools/growth-calculator.html),
+        ported as-is from the Squarespace code block. The frame resizes itself to fit its content.
+      -->
+      <iframe
+        src="/tools/growth-calculator.html"
+        title="Trade Technology Experts Growth Calculator"
+        style="display:block;width:100%;height:2200px;border:0;border-radius:10px;background:#f5f7fa"
+        loading="eager"
+        onload="const f=this,d=f.contentDocument;if(!d)return;const fit=()=>{f.style.height='0px';f.style.height=Math.ceil(d.documentElement.scrollHeight+4)+'px'};fit();new ResizeObserver(()=>{const w=f.clientWidth;if(w!==f._lastWidth){f._lastWidth=w;fit()}}).observe(f);d.addEventListener('input',()=>requestAnimationFrame(fit));d.addEventListener('change',()=>requestAnimationFrame(fit));d.addEventListener('toggle',()=>requestAnimationFrame(fit),true);d.fonts.ready.then(fit);"
+      ></iframe>
+    </div>
+  </section>
+  <ClosingBand
+    heading="Schedule Your Free Discovery Call"
+    text="Discuss your biggest bottlenecks and goals, and see whether Trade Technology Experts is the right fit."
+    cta="Book a Discovery Call"
+    href="/book-a-demo"
+  />
+</Base>

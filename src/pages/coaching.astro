@@ -1,0 +1,16 @@
+---
+// On the live site /coaching is an exact copy of the homepage. It is kept at the
+// same URL so existing links keep working, with its canonical pointing to "/"
+// so search engines don't treat it as duplicate content. Give it its own copy
+// later, or redirect it to "/" in netlify.toml.
+import Base from '../layouts/Base.astro';
+import HomeContent from '../components/HomeContent.astro';
+---
+<Base
+  title="Home Service Business Coaching | Trade Technology Experts"
+  description="Hands-on coaching, systems and practical AI to help electrical, HVAC and plumbing companies run smarter, grow faster and build a more valuable business."
+  canonicalPath="/"
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
+>
+  <HomeContent />
+</Base>

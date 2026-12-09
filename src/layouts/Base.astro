@@ -1,0 +1,223 @@
+---
+import '../styles/global.css';
+import ProductsMenu from '../components/ProductsMenu.astro';
+import { SITE } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path to use as the canonical URL, if different from this page. */
+  canonicalPath?: string;
+  /** Extra LeadConnector embed scripts this page used on the live site. */
+  embedScripts?: string[];
+  image?: string;
+  /** Homepage renders its own header inside the hero. */
+  hideHeader?: boolean;
+  /** Load the open-license display fonts used by the approved homepage hero. */
+  loadDisplayFonts?: boolean;
+}
+
+const { title, description, canonicalPath, embedScripts = [], image = '/images/og-logo-2026.png', hideHeader = false, loadDisplayFonts = false } = Astro.props;
+const path = canonicalPath ?? (Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '') || '/');
+const currentPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/products', label: 'Products' },
+  { href: '/use-cases', label: 'Use Cases' },
+  { href: '/90-day', label: '90-Day Planning' },
+  { href: '/growth-calculator', label: 'Growth Calculator' },
+];
+const canonical = new URL(path, SITE.url).toString();
+const ogImage = new URL(image, SITE.url).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  logo: `${SITE.url}/images/logo-full-2026.png`,
+  image: `${SITE.url}/images/og-logo-2026.png`,
+  email: SITE.email,
+  telephone: `+1-${SITE.phone}`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.street,
+    addressLocality: SITE.city,
+    addressRegion: SITE.region,
+    postalCode: SITE.postalCode,
+    addressCountry: SITE.country,
+  },
+  areaServed: { '@type': 'Country', name: 'United States' },
+  description:
+    'Coaching, software optimization, automation and practical AI for electrical, HVAC, plumbing and home service companies.',
+  founder: {
+    '@type': 'Person',
+    name: 'Dan James',
+    jobTitle: 'Founder & CEO',
+    description: 'Master electrician and founder of Black Diamond Experts.',
+  },
+  knowsAbout: [
+    'Home service business coaching',
+    'Commission and payroll automation',
+    'ServiceTitan',
+    'Housecall Pro',
+    'Jobber',
+    'ServiceM8',
+    'QuickBooks',
+    'Business automation',
+    'Practical AI for home service companies',
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {loadDisplayFonts && (
+      <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap"
+        rel="stylesheet"
+      />
+    )}
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+    <!-- Google Analytics 4 (same property as the Squarespace site) -->
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}`}></script>
+    <script is:inline define:vars={{ ga4: SITE.ga4 }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', ga4);
+    </script>
+
+    <!-- LeadConnector embed helpers (resize booking calendars, surveys and forms).
+         A page that already includes a form embed script gets only that script.
+         Also loading the ttexperts.com copy hides those calendars once the
+         Free Service Metrics Guide popup is gone. -->
+    {embedScripts.map((src) => <script is:inline src={src}></script>)}
+    {!embedScripts.some((src) => src.includes('form_embed.js')) && (
+      <script is:inline src="https://api.ttexperts.com/js/form_embed.js"></script>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {!hideHeader && (
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand" aria-label="Trade Technology Experts home">
+          <img src="/images/logo-header-2026.webp" alt="Trade Technology Experts" width="167" height="70" />
+        </a>
+        <nav aria-label="Main">
+          {nav.map((item) => item.href === '/products' ? (
+            <ProductsMenu menuId="header-products-menu" />
+          ) : (
+            <a
+              href={item.href}
+              aria-current={item.href === '/'
+                ? (currentPath === '/' ? 'page' : undefined)
+                : (currentPath === item.href || currentPath.startsWith(`${item.href}/`) ? 'page' : undefined)}
+            >{item.label}</a>
+          ))}
+        </nav>
+        <a class="btn btn-light header-cta" href="/book-a-demo">Book a Discovery Call</a>
+      </div>
+    </header>
+    )}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <img src="/images/logo-header.webp" alt="Trade Technology Experts" width="200" height="64" loading="lazy" />
+          <p class="footer-tag">Coaching, systems and practical AI for home service companies.</p>
+        </div>
+        <address>
+          <a href={SITE.emailHref}>{SITE.email}</a><br />
+          <a href={SITE.phoneHref}>{SITE.phone}</a><br />
+          {SITE.street}<br />
+          {SITE.city}, {SITE.region} {SITE.postalCode}
+        </address>
+      </div>
+      <div class="container footer-legal">
+        <p>&copy; {new Date().getFullYear()} {SITE.legalName}</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var desktopQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 981px)');
+        var drops = document.querySelectorAll('[data-nav-drop]');
+        function sync(drop) {
+          var trigger = drop.querySelector('[data-nav-trigger]');
+          if (!trigger) return;
+          var open = true;
+          if (desktopQuery.matches) {
+            var hot = drop.matches(':hover') || drop.contains(document.activeElement);
+            open = hot && !drop.classList.contains('is-dismissed');
+          }
+          trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        drops.forEach(function (drop) {
+          var trigger = drop.querySelector('[data-nav-trigger]');
+          drop.addEventListener('mouseenter', function () {
+            drop.classList.remove('is-dismissed');
+            sync(drop);
+          });
+          drop.addEventListener('mouseleave', function () { sync(drop); });
+          drop.addEventListener('focusin', function (event) {
+            if (!trigger || event.target !== trigger) drop.classList.remove('is-dismissed');
+            sync(drop);
+          });
+          drop.addEventListener('focusout', function () {
+            window.setTimeout(function () { sync(drop); }, 0);
+          });
+          drop.addEventListener('keydown', function (event) {
+            if (event.key !== 'Escape' || !desktopQuery.matches) return;
+            drop.classList.add('is-dismissed');
+            if (trigger) trigger.focus();
+            sync(drop);
+          });
+        });
+        var syncAll = function () { drops.forEach(sync); };
+        if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', syncAll);
+        syncAll();
+      })();
+    </script>
+
+    <!-- LeadConnector chat widget (copied from the live site) -->
+    <script
+      is:inline
+      src="https://widgets.leadconnectorhq.com/loader.js"
+      data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js"
+      data-widget-id="6a4fd10788718db6dd820c3c"
+      data-source="WEB_USER"
+    ></script>
+  </body>
+</html>

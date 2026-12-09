@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeNav from '../components/HomeNav.astro';
+import { BOOKING } from '../site';
+
+const expectations = [
+  'A personalized walkthrough of CAE.',
+  'A review of your current commission structure.',
+  'An assessment of potential time and cost savings.',
+  'A discussion about your existing software and integration options.',
+];
+
+const people = [
+  {
+    src: '/images/why-dan.png',
+    width: 373,
+    height: 547,
+    name: 'Daniel James',
+    role: 'Founder & CEO',
+    text: 'Founded and grew Black Diamond Experts before its successful sale in 2023.',
+  },
+  {
+    src: '/images/why-tim.png',
+    width: 417,
+    height: 557,
+    name: 'Timothy Wood',
+    role: 'Operations & Finance',
+    text: '17 years of home service industry experience across executive leadership, operations and finance.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do I need to change my commission structure?',
+    a: "Your existing compensation structure is the starting point. During the demo, we'll discuss your rules and how CAE could accommodate them.",
+  },
+  {
+    q: 'Will CAE work with my existing software?',
+    a: "CAE uses Wink technology to connect compatible business systems. We'll review your current software during the demo.",
+  },
+  {
+    q: 'Is there a commitment when booking a demo?',
+    a: 'No. The introductory demonstration is an opportunity to explore whether CAE is the right fit.',
+  },
+  {
+    q: 'What should I bring to the demo?',
+    a: 'An overview of your current commission structure, the software you use and any challenges with your existing process.',
+  },
+  {
+    q: 'How much does CAE cost?',
+    a: "We'll discuss pricing and configuration requirements based on your business needs during the demo.",
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<Base
+  title="Book a CAE Demo | Trade Technology Experts"
+  description="See how CAE can work with your existing compensation structure, simplify your commission process and give your team valuable time back."
+  hideHeader
+  loadDisplayFonts
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
+>
+  <div class="prod">
+    <div class="prod-navband">
+      <HomeNav />
+    </div>
+
+    <section class="prod-book demo-hero" id="book" aria-labelledby="demo-hero-title">
+      <div class="prod-wrap prod-book-panel">
+        <div class="prod-book-copy">
+          <p class="prod-book-eyebrow"><span class="dot" aria-hidden="true"></span>Your smarter payday starts here</p>
+          <h1 id="demo-hero-title">Your commission headaches end here.</h1>
+          <p class="prod-book-lead">See how CAE can work with your existing compensation structure, simplify your commission process and give your team valuable time back.</p>
+          <hr />
+          <p class="prod-book-sub">What to expect during your demo:</p>
+          <ul class="prod-book-checks">
+            {expectations.map((item) => (
+              <li>
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="12.2" stroke="#dbe8fb" stroke-width="1.8"/><path d="M8.2 14.3l3.6 3.6 7.8-8.2" stroke="#dbe8fb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div class="demo-time">
+            <p class="demo-time-num">30 minutes.</p>
+            <p>Real insights for your business. No obligation.</p>
+          </div>
+        </div>
+        <div class="prod-book-card">
+          <iframe src={BOOKING.discovery} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="AHP4ONytZFyLeUBvJu3V_book_a_demo" title="Book a CAE demo"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-people" aria-labelledby="demo-people-title">
+      <div class="prod-wrap">
+        <p class="prod-kicker"><span class="prod-dot" aria-hidden="true"></span>More than a software demo</p>
+        <h2 id="demo-people-title">Talk to people who understand your business.</h2>
+        <p class="prod-lead">Our team brings firsthand experience building, managing and scaling home service businesses. We understand the challenges behind your commission process because we've worked in the industry ourselves.</p>
+        <div class="demo-cards">
+          {people.map((person) => (
+            <article>
+              <img src={person.src} alt={person.name} width={person.width} height={person.height} />
+              <h3>{person.name}</h3>
+              <p class="demo-role">{person.role}</p>
+              <p class="demo-bio">{person.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-faq" aria-labelledby="demo-faq-title">
+      <div class="prod-wrap">
+        <h2 id="demo-faq-title">Frequently asked questions</h2>
+        {faqs.map((item) => (
+          <details>
+            <summary>
+              <span>{item.q}</span>
+              <span class="demo-faq-icon" aria-hidden="true"></span>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Base>

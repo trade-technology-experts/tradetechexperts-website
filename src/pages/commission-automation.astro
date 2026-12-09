@@ -1,0 +1,137 @@
+---
+import Base from '../layouts/Base.astro';
+import StartHere from '../components/StartHere.astro';
+import { BOOKING } from '../site';
+
+const logos = [
+  { src: '/images/logo-quickbooks.webp', alt: 'QuickBooks' },
+  { src: '/images/logo-housecall.webp', alt: 'Housecall Pro' },
+  { src: '/images/logo-servicem8.webp', alt: 'ServiceM8' },
+  { src: '/images/logo-servicetitan.webp', alt: 'ServiceTitan' },
+  { src: '/images/logo-integration-5.webp', alt: 'Wink Toolbox' },
+  { src: '/images/logo-jobber.webp', alt: 'Jobber' },
+  { src: '/images/logo-fieldedge.webp', alt: 'FieldEdge' },
+  { src: '/images/logo-simpro.webp', alt: 'Simpro' },
+  { src: '/images/logo-excel.webp', alt: 'Microsoft Excel' },
+  { src: '/images/logo-google-sheets.webp', alt: 'Google Sheets' },
+];
+
+const problems = [
+  { title: 'Payroll Takes Too Much Time Every Week', text: 'Your office team spends hours exporting reports, updating spreadsheets, checking formulas, researching jobs, and manually entering commissions into payroll.' },
+  { title: 'Manual Calculations Create Costly Mistakes', text: 'A broken formula, missed job, duplicate payment, or incorrect percentage can lead to costly payroll errors and hours of additional cleanup.' },
+  { title: 'Employees Don’t Understand Their Pay', text: 'Employees receive a commission total without a clear breakdown of the jobs, bonuses, deductions, and adjustments behind it—creating questions and frustration.' },
+  { title: 'The Entire Process Depends on One Person', text: 'Payroll relies on the one person who understands the spreadsheets, formulas, exceptions, and unwritten rules—putting the entire process at risk when they’re unavailable.' },
+];
+
+const how = [
+  { title: 'Direct API Integration', text: 'We connect directly to your field service software via API for real-time, accurate data.' },
+  { title: 'Live Data Dashboard', text: 'We pull live data and present it in your custom dashboard for review and adjustments.' },
+  { title: 'Admin Review Process', text: 'Admins calculate and verify commission amounts with built-in checks for accuracy.' },
+  { title: 'Employee Transparency', text: 'Share commission details with employees for visibility before final approval.' },
+  { title: 'Automated Statements', text: 'Once finalized, we send commission statements with weekly, monthly, and yearly historical data.' },
+];
+
+const roi = [
+  { title: 'Save Time', text: 'Reduce payroll processing time by up to 80%.', icon: '/images/roi-save-time.webp' },
+  { title: 'Improve Accuracy', text: 'Eliminate manual errors and ensure every dollar is right.', icon: '/images/roi-accuracy.webp' },
+  { title: 'Boost Trust', text: 'Increase transparency and employee satisfaction.', icon: '/images/roi-trust.webp' },
+  { title: 'Increase Profitability', text: 'Better data. Better decisions. Stronger bottom line.', icon: '/images/roi-profitability.webp' },
+];
+---
+<Base
+  title="Commission & Payroll Automation | Trade Technology Experts"
+  description="Custom commission and payroll automation for HVAC, plumbing and electrical companies. Connects to ServiceTitan, Housecall Pro, ServiceM8 and QuickBooks."
+  embedScripts={['https://api.leadconnectorhq.com/js/form_embed.js']}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Eliminate Commission Headaches. Automate Payroll. Reward Performance.</h1>
+        <p>We build custom commission and payroll automation systems that connect directly with your field service software—reducing manual work, improving accuracy, and giving your team complete transparency.</p>
+        <a class="btn btn-light" href="#book">Schedule a Free Commission Assessment</a>
+      </div>
+      <img class="hero-photo" src="/images/hero-home.webp" alt="" width="1536" height="1024" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center">
+      <h2>Integrates with the tools you already use.</h2>
+      <div class="logos">
+        {logos.map((l) => <img src={l.src} alt={l.alt} loading="lazy" />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-intro">
+        <h2>Is Your Commission Process Creating More Work Than It Should?</h2>
+      </div>
+      <ol class="you-list">
+        {problems.map((p, i) => (
+          <li>
+            <span class="you-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="narrow" style="margin-top:2.5rem">
+        <p class="lead">Your commission process shouldn’t require hours of manual work—or depend on one complicated spreadsheet. We build automated commission systems that make payroll faster, more accurate, and easier for everyone to understand.</p>
+        <a class="btn" href="/commission-process-assessment">Start Your Commission Assessment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">How our commission system works</p>
+        <h2>Five steps. No mystery.</h2>
+      </div>
+      <ol class="steps">
+        {how.map((h, i) => (
+          <li>
+            <span class="step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{h.title}</h3>
+            <p>{h.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-intro">
+        <h2>The ROI Is Clear</h2>
+      </div>
+      <div class="tiles">
+        {roi.map((r) => (
+          <article class="tile center">
+            <img class="icon" src={r.icon} alt="" width="72" height="72" loading="lazy" />
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <StartHere />
+
+  <section class="closing" id="book">
+    <div class="container">
+      <div class="narrow" style="margin-bottom:2rem">
+        <h2>Ready to Simplify Your Commission Process?</h2>
+        <p class="lead">Schedule a free consultation to see how a custom commission automation system can transform your business and your team.</p>
+      </div>
+      <div class="embed narrow">
+        <iframe src={BOOKING.commission} style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="g0yaw0yEtgk2G44eNHY9_1784751949439" title="Schedule a free commission assessment"></iframe>
+      </div>
+    </div>
+  </section>
+</Base>
