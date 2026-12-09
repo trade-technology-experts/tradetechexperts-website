@@ -179,8 +179,8 @@ p { margin: 0 0 1em; }
 .cta-row { margin-top: 2.5rem; }
 .more-link { margin: 2rem 0 0; }
 
-.logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2rem 3rem; margin-top: 2.25rem; }
-.logos img { height: 52px; width: auto; object-fit: contain; }
+.logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.75rem 2.25rem; margin-top: 2.25rem; }
+.logos img { height: 52px; width: auto; max-width: 100%; object-fit: contain; }
 
 .split, .book-grid {
   display: grid;
