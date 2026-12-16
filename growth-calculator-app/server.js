@@ -4,7 +4,6 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const root = __dirname;
 const port = Number(process.env.PORT) || 3000;
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -18,24 +17,82 @@ const types = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
+function readOptional(file) {
+  try {
+    return fs.readFileSync(file);
+  } catch {
+    return null;
+  }
+}
+
+// Literal paths so the published bundle includes the page, not only package.json.
+const indexHtml =
+  readOptional(path.join(__dirname, 'public', 'index.html')) ||
+  readOptional(path.join(__dirname, 'index.html')) ||
+  readOptional(path.join(__dirname, 'dist', 'index.html'));
+
+const favicon =
+  readOptional(path.join(__dirname, 'public', 'favicon.ico')) ||
+  readOptional(path.join(__dirname, 'favicon.ico')) ||
+  readOptional(path.join(__dirname, 'dist', 'favicon.ico'));
+
+function contentRoot() {
+  const candidates = [
+    path.join(__dirname, 'public'),
+    path.join(__dirname, 'dist'),
+    __dirname,
+    path.join(process.cwd(), 'public'),
+    path.join(process.cwd(), 'dist'),
+    process.cwd()
+  ];
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'index.html'))) return dir;
+  }
+  return path.join(__dirname, 'public');
+}
+
+const root = contentRoot();
+
+function send(res, status, type, body) {
+  res.writeHead(status, { 'Content-Type': type });
+  res.end(body);
+}
+
 const server = http.createServer((req, res) => {
-  const url = new URL(req.url || '/', 'http://127.0.0.1');
-  const rel = decodeURIComponent(url.pathname).replace(/^\/+/, '') || 'index.html';
-  const file = path.resolve(root, rel.endsWith('/') ? rel + 'index.html' : rel);
-  if (file !== root && !file.startsWith(root + path.sep)) {
-    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Forbidden');
+  let pathname;
+  try {
+    const url = new URL(req.url || '/', 'http://127.0.0.1');
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    send(res, 400, 'text/plain; charset=utf-8', 'Bad request');
     return;
   }
+
+  let rel = pathname.replace(/^\/+/, '');
+  if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+
+  if (rel === 'index.html' && indexHtml) {
+    send(res, 200, 'text/html; charset=utf-8', indexHtml);
+    return;
+  }
+  if (rel === 'favicon.ico' && favicon) {
+    send(res, 200, 'image/x-icon', favicon);
+    return;
+  }
+
+  const file = path.resolve(root, rel);
+  if (file !== root && !file.startsWith(root + path.sep)) {
+    send(res, 403, 'text/plain; charset=utf-8', 'Forbidden');
+    return;
+  }
+
   fs.readFile(file, (err, data) => {
     if (err) {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Not found');
+      send(res, 404, 'text/plain; charset=utf-8', 'Not found');
       return;
     }
     const type = types[path.extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': type });
-    res.end(data);
+    send(res, 200, type, data);
   });
 });
 
