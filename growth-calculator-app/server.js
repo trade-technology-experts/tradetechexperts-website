@@ -54,8 +54,13 @@ function contentRoot() {
 const root = contentRoot();
 
 function send(res, status, type, body) {
+  if (res.headersSent || res.writableEnded) return;
   res.writeHead(status, { 'Content-Type': type });
   res.end(body);
+}
+
+function isUnsafePath(value) {
+  return typeof value !== 'string' || value.length === 0 || value.length > 512 || value.includes('\0');
 }
 
 const server = http.createServer((req, res) => {
@@ -70,6 +75,10 @@ const server = http.createServer((req, res) => {
 
   let rel = pathname.replace(/^\/+/, '');
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+  if (isUnsafePath(rel)) {
+    send(res, 400, 'text/plain; charset=utf-8', 'Bad request');
+    return;
+  }
 
   if (rel === 'index.html' && indexHtml) {
     send(res, 200, 'text/html; charset=utf-8', indexHtml);
@@ -80,20 +89,31 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  const file = path.resolve(root, rel);
-  if (file !== root && !file.startsWith(root + path.sep)) {
-    send(res, 403, 'text/plain; charset=utf-8', 'Forbidden');
-    return;
-  }
-
-  fs.readFile(file, (err, data) => {
-    if (err) {
-      send(res, 404, 'text/plain; charset=utf-8', 'Not found');
+  let file;
+  try {
+    file = path.resolve(root, rel);
+    if (file.includes('\0')) {
+      send(res, 400, 'text/plain; charset=utf-8', 'Bad request');
       return;
     }
+    if (file !== root && !file.startsWith(root + path.sep)) {
+      send(res, 403, 'text/plain; charset=utf-8', 'Forbidden');
+      return;
+    }
+    const data = fs.readFileSync(file);
     const type = types[path.extname(file).toLowerCase()] || 'application/octet-stream';
     send(res, 200, type, data);
-  });
+  } catch (err) {
+    const missing = err && (err.code === 'ENOENT' || err.code === 'EISDIR' || err.code === 'ENOTDIR');
+    send(res, missing ? 404 : 400, 'text/plain; charset=utf-8', missing ? 'Not found' : 'Bad request');
+  }
+});
+
+process.on('uncaughtException', (err) => {
+  console.error(err && err.code ? err.code : 'uncaughtException');
+});
+process.on('unhandledRejection', (err) => {
+  console.error(err && err.code ? err.code : 'unhandledRejection');
 });
 
 server.listen(port, '0.0.0.0', () => {
